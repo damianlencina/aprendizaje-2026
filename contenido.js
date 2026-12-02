@@ -20,7 +20,7 @@ window.PUNTOS = {
       messagingSenderId: '858579113272',
       appId: '1:858579113272:web:21ec3e4720549645499dcd'
     },
-    publico: 'https://damianlencina.github.io/aprendizaje-2026/#publico'   // GitHub Pages del repo damianlencina/aprendizaje-2026
+    publico: 'https://cotoaprendizaje.github.io/aprendizaje2026/#publico'   // GitHub Pages del repo cotoaprendizaje/aprendizaje2026
   },
   trama: '988888777889888887777766777777888887888888888999989999988888888899999998777788888888777677778888888888899999999999999999988888889999999888877767777787777788888888888899999999999999999999988888999999988888888645888877888888888888999999999999999999999999999899999998898888874588887788888888898899999999999999999999999999999999999989988888778888878888888899989999888899999999999999999999999999998998888887887347888888899998999978889999999999999999999999999999888888888689422388888889999899986767899999999999999999999999999988888888878944628888999999989997655667999999999999999999999999998888889888875445888973589989999876566699999999999999999999999999888888556510355788882545999844999844459999999999999999999999999988888413000033267687366598933249831247989999996699999999999999998888714630001215757844337972673842214733499993334999999999999999888862455100001575695166131356456661446714996588579999999999888987785145510000246454016750024534576134776179646576976788998888898764201440024433333002556410322226305345626963656787678898888988863121132113674322000147532012620210433551255336579767888899888884122112112136633301122432204520341110033221124556665898896432443212222221212665740620022111530043011100121211236634446894110146311333322211157642130023001111111000251112211124533333355113577887313322221113634521001101112411111168311222321223333333113689999983121111111235995110111114353027638641111332233333322213677898887621121100015667600001104972204875661113322232333322132467899999874002100025566540000001677311256764017994123223322112356777888777511000026246564000000247550035655413568611222222221156565457644551111101203643101101036676101356233654341212222222016754345853345222221011033100120102555401014423355643022222222112676556787556732211001124201111000046730100111145556300222222224267898878889983122100024400111000001443012100112555322111222226656788666876677311100004440000000000346401110011123224323212226647777557554555620100003553000000000037820000003333324533566337734767645665444651000000545200000000002860000001445532343468667742775776446553474000000144510000000000383000010165653122465642433467367776666674100000003541000000100037100001027654122376653223456735568877785000000000144000000001003300000103755323248765433454674655688887100000000004410000000110520000002675532234787762244467466445555100000000002532000000002141000000577543112378888624557756654434300001100000035300000000135100000477720221147888784234766566544432100010000000220000000000100000289776123334678778943566755554433320001000000012000000000000000289956963234467887898466666544444444300000000003720011000000035788730157654458887778756667974444554641000000000363022200000047779864310457777767656656556887676556665100000000023103321100002426999998111477788853335543388778798567410012100000100233320001110699999921102356762234555448777679642650001211100000023333000112479999992111101353122344444778757487565111022221000001332210001677999999101111101110011233367864345685544202222200000122110011599789999853011111111211311116784111497456630122222000012111002328888897598611112221112122111',
 
@@ -108,9 +108,9 @@ window.PUNTOS = {
       titulo: '¿Qué hay detrás __de los puntos?__',
       intro: 'Detrás de los puntos hay algo del año. Los puntos se van a ir cayendo: **adiviná qué programa es antes de verlo entero.**',
       rondas: [
-        { segundos: 20, imagen: 'img/banco/escena-elearning.svg', pista: 'Se aprende desde la computadora o el celular, cada uno a su ritmo.', opciones: ['Escuela de carnicería', 'Cursos e-learning', 'Inducción de línea', 'Zona E'], correcta: 1, dato: '**12 cursos nuevos y 5 actualizados.**' },
-        { segundos: 20, imagen: 'img/banco/escena-liderazgo.svg', pista: 'Para quienes guían a otros en la sucursal.', opciones: ['Escuela de verdulería', 'Programas de Liderazgo Sucursal', 'Inducción virtual', 'Edu Point'], correcta: 1, dato: '**386 colaboradores** en los programas de Liderazgo Sucursal.' },
-        { segundos: 20, imagen: 'img/banco/escena-cajas.svg', pista: 'Productos, códigos y cobro: el último paso de cada compra.', opciones: ['Formación Comercial NOA', 'Manuales de estilo', 'Capacitación en Cajas', 'Política de Formación'], correcta: 2, dato: '**1.039 personas** en el Curso de Cajas.' }
+        { segundos: 12, imagen: 'img/banco/escena-elearning.svg', pista: 'Se aprende desde la computadora o el celular, cada uno a su ritmo.', opciones: ['Escuela de carnicería', 'Cursos e-learning', 'Inducción de línea', 'Zona E'], correcta: 1, dato: '**12 cursos nuevos y 5 actualizados.**' },
+        { segundos: 12, imagen: 'img/banco/escena-liderazgo.svg', pista: 'Para quienes guían a otros en la sucursal.', opciones: ['Escuela de verdulería', 'Programas de Liderazgo Sucursal', 'Inducción virtual', 'Edu Point'], correcta: 1, dato: '**386 colaboradores** en los programas de Liderazgo Sucursal.' },
+        { segundos: 12, imagen: 'img/banco/escena-cajas.svg', pista: 'Productos, códigos y cobro: el último paso de cada compra.', opciones: ['Formación Comercial NOA', 'Manuales de estilo', 'Capacitación en Cajas', 'Política de Formación'], correcta: 2, dato: '**1.039 personas** en el Curso de Cajas.' }
       ],
       nota: 'Tres rondas. Cada una: clic y los puntos empiezan a caerse (12 s). Clic: se revela. Al final, quiénes acertaron primero.' },
 
@@ -222,7 +222,7 @@ window.PUNTOS = {
     { nombre: 'Un día en la sucursal', escena: 'claro', tipo: 'escenario', tag: 'Juego en vivo',
       titulo: 'Un día en __la sucursal__',
       instrucciones: 'Cada uno juega en su celular. Cinco personas de la sucursal (distintas en cada intento) necesitan algo: **tocá el programa del Área que las ayuda** y su sector se enciende.',
-      tituloJuego: 'Encendé la sucursal', segundosPorPregunta: 20, porPartida: 5,   // 20 s por situación; 5 de las 10, al azar en cada intento (una por sector)
+      tituloJuego: 'Encendé la sucursal', segundos: 60, porPartida: 5,   // 5 de las 10 situaciones, al azar en cada intento (una por sector)
       color: '#006EA0',
       consigna: 'Tocá el programa del Área que ayuda a cada persona',
       personajes: {   // [mujer, hombre] por sector: el cuerpo del banco vestido por tools/armar-personaje.mjs (a aprobar por Vane)
@@ -247,7 +247,7 @@ window.PUNTOS = {
         { sector: 'salon', quien: 'm', texto: 'Soy jefe y quiero dar el próximo paso.', opciones: ['Curso de Cajas', 'Programas de Liderazgo Sucursal', 'Inducción virtual'], correcta: 1, dato: '**34 postulantes a gerentes** en los programas de Liderazgo.' },
         { sector: 'salon', quien: 'f', texto: 'Busco los cursos que corresponden a mi puesto.', opciones: ['Rutas de aprendizaje', 'Escuela de verdulería', 'Refuerzo post firma'], correcta: 0, dato: 'Las **rutas de aprendizaje y cursos por puesto**, desarrolladas este año.' }
       ],
-      nota: 'Paso 1: abre el juego en los celulares (5 situaciones al azar, 20 segundos cada una). Paso 2: el ranking. Sin sala en vivo, el botón «Probar el juego acá» lo juega en esta pantalla.' },
+      nota: 'Paso 1: abre el juego en los celulares (60 segundos, 5 situaciones al azar). Paso 2: el ranking. Sin sala en vivo, el botón «Probar el juego acá» lo juega en esta pantalla.' },
 
     { nombre: '2026 en un vistazo', escena: 'noche', parte: false, tag: 'Así fue 2026', ancha: true,
       titulo: 'Un año de __personas que aprendieron.__',

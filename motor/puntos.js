@@ -62,9 +62,6 @@
   const SPR = {};
   /* los estilos: 'p' persona (cabeza y hombros), 'c' cuadro (una sucursal), 'a' anillo, 'd' rombo, 'o' punto lleno; sin estilo, el punto */
   const sprite = (col, estilo, rad) => {
-    /* el radio, redondeado a medio píxel: cada radio distinto era un lienzo nuevo guardado para siempre y, con miles de
-       puntos de tamaño al azar, el celular se quedaba sin memoria (Chrome se cerraba, 02/12) */
-    rad = Math.max(.5, Math.round(rad * 2) / 2);
     const k = col + (estilo || '') + rad + (ESC.claro ? 'c' : ''); if (SPR[k]) return SPR[k];
     const c = document.createElement('canvas'), z = Math.max(4, Math.ceil(rad * (estilo === 'p' ? 3.8 : estilo ? 4.4 : 5.4))); c.width = c.height = z; const g = c.getContext('2d');
     const gr = g.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2), rgb = col.match(/\w\w/g).map((h) => parseInt(h, 16)).join(',');
@@ -232,10 +229,8 @@
   let mx = 0, my = 0;
   addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   let quietos = 0, sucio = true;
-  const juegosAbiertos = document.getElementsByClassName('jg-cel');
   function dibujar(ahora) {
     requestAnimationFrame(dibujar);
-    if (juegosAbiertos.length) return;   // un juego tapa toda la pantalla: los puntos de atrás no se dibujan (el celular descansa)
     /* si nada se mueve (todos llegaron y ninguno flota), no se redibuja: la computadora descansa */
     let mueve = false;
     for (const q of P) { if (q.f && (q.f.flota && q.f.a > .02 || ahora < q.t0 + q.d + 400)) { mueve = true; break; } }
@@ -312,9 +307,7 @@
     if (p.ley) h += `<p class="ley"><i></i>${esc(p.ley)}</p>`;
     if (p.flujo) h += '<div class="flujo">' + p.flujo.map((f, j) => `<div class="fl" data-en="${f.en || 0}"><span class="fl-de">${md(f.de)}</span><i class="fl-flecha" aria-hidden="true"></i><span class="fl-a">${md(f.a)}</span></div>`).join('') + '</div>';
     if (p.cierre) h += `<p class="cierre-firma">${md(p.cierre)}</p>`;
-    /* en el celular, un botón para bajar el PDF (no pueden escanear el QR de la pantalla con su propio celular) */
-    if (p.descarga && PUBLICO) h += `<a class="btn-pdf" data-en="${p.descarga.en || 0}" href="${esc(p.descarga.archivo)}" download target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Descargar la presentación (PDF)</a>`;
-    else if (p.descarga && C.sala && C.sala.publico) h += `<div class="qr chico descarga" data-en="${p.descarga.en || 0}"><div class="cod" id="qr-desc" role="img" aria-label="Código QR para descargar la presentación"></div><p>${esc(p.descarga.texto || 'Llevate la presentación en PDF.')}</p></div>`;
+    if (p.descarga && C.sala && C.sala.publico) h += `<div class="qr chico descarga" data-en="${p.descarga.en || 0}"><div class="cod" id="qr-desc" role="img" aria-label="Código QR para descargar la presentación"></div><p>${esc(p.descarga.texto || 'Llevate la presentación en PDF.')}</p></div>`;
     if (p.tipo === 'juego') h += htmlJuego(p, k);
     if (p.tipo === 'sumate') h += htmlSumate(p);
     if (p.tipo === 'escenario') h += htmlEscenario(p, k);
@@ -372,7 +365,7 @@
   function htmlEscenario(p, k) {
     if (k === 0) return `<p class="bajada">${md(p.instrucciones || '')}</p>${C.sala && C.sala.publico ? '<div class="qr chico"><div class="cod" id="qr" role="img" aria-label="Código QR para jugar"></div><p>Escaneá para jugar desde tu celular.</p></div>' : ''}`;
     if (k === 1 && enVivo() && !sala.vivo) return '<p class="planb">Sin conexión con los celulares: jugamos en esta pantalla, a mano alzada.</p><button type="button" class="probar" id="probar">Jugar acá</button>';
-    if (k === 1) return `<ul class="feed" id="feed"></ul><div class="vivo-juego"><div class="contador" id="jugando">0<span>jugando</span></div><div class="contador" id="terminaron">0<span>terminaron</span></div></div><button type="button" class="probar" id="probar">${enVivo() ? 'Jugar yo también, en esta pantalla' : 'Probar el juego acá'}</button>`;
+    if (k === 1) return `<ul class="feed" id="feed"></ul><div class="vivo-juego"><div class="contador" id="jugando">0<span>jugando</span></div><div class="contador" id="terminaron">0<span>terminaron</span></div></div>${enVivo() ? '' : '<button type="button" class="probar" id="probar">Probar el juego acá</button>'}`;
     return `<p class="frase">Quiénes encendieron la sucursal</p><ol class="ranking podio" id="ranking-suc"></ol><p class="bajada" id="sin-suc">${enVivo() ? 'Todavía no terminó nadie.' : 'Así quedó la sucursal: encendida entre todos.'}</p>`;
   }
   let sucTodos = null, juegoLocal = null, pararRecorrido = null;
@@ -392,7 +385,7 @@
     };
   }
   function rankingEscenario() {
-    return Object.entries(sala.juegos || {}).filter(([, r]) => r && r.fin).map(([id, r]) => { if (r.nombre && !sala.nombres[id]) sala.nombres[id] = String(r.nombre).slice(0, 24); return { id, a: +r.aciertos || 0, ms: +r.ms || 0 }; })
+    return Object.entries(sala.juegos || {}).filter(([, r]) => r && r.fin).map(([id, r]) => ({ id, a: +r.aciertos || 0, ms: +r.ms || 0 }))
       .sort((x, y) => y.a - x.a || x.ms - y.ms).slice(0, 8);
   }
   function dibujarQR() {
@@ -433,7 +426,7 @@
     const tabla = {};
     p.rondas.forEach((r, j) => {
       const rs = sala.respuestas[j] || {};
-      Object.entries(rs).forEach(([id, v]) => { const t = tabla[id] || (tabla[id] = { id, aciertos: 0, puntos: 0, tiempo: 0 }); if (v && v.nombre && !sala.nombres[id]) sala.nombres[id] = String(v.nombre).slice(0, 24); const x = puntosDe(r, v); if (x) { t.aciertos++; t.puntos += x; t.tiempo += +v.dt || 0; } });
+      Object.entries(rs).forEach(([id, v]) => { const t = tabla[id] || (tabla[id] = { id, aciertos: 0, puntos: 0, tiempo: 0 }); const x = puntosDe(r, v); if (x) { t.aciertos++; t.puntos += x; t.tiempo += +v.dt || 0; } });
     });
     return Object.values(tabla).filter((t) => t.aciertos).sort((a, b) => b.puntos - a.puntos || a.tiempo - b.tiempo).slice(0, 8);
   }
@@ -658,8 +651,6 @@
   /* ── EL MODO LIVIANO: si la computadora no llega, menos efectos (o ?liviano) ── */
   (function () {
     if (/liviano/.test(location.search)) { document.body.classList.add('liviano'); return; }
-    /* el celular del público y las pantallas táctiles chicas, livianos desde el principio (menos puntos y efectos) */
-    if (PUBLICO || (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 600)) { document.body.classList.add('liviano'); return; }
     let n = 0; const t0 = performance.now();
     const f = (a) => { n++; if (a - t0 < 3000) requestAnimationFrame(f); else if (n / ((a - t0) / 1000) < 32) { document.body.classList.add('liviano'); } };
     requestAnimationFrame(f);
@@ -792,24 +783,9 @@
     else if (k === 'Escape' && indice.classList.contains('on')) cerrarIndice();
   });
   let x0 = null, y0 = 0;
-  addEventListener('pointerdown', (e) => { if (e.target.closest('button,a,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables')) return; x0 = e.clientX; y0 = e.clientY; });
-  /* DESLIZAR CON EL DEDO (02/12): con el dedo, el navegador del celular toma el deslizar de costado como un gesto suyo y
-     cancela los eventos de puntero; por eso el deslizar se escucha en los eventos táctiles. Izquierda: avanza; derecha: vuelve. */
-  const NO_GESTO = 'button,a,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables';
-  let dedo = null, porDedo = 0;
-  addEventListener('touchstart', (e) => { dedo = e.touches.length === 1 && !e.target.closest(NO_GESTO) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
-  addEventListener('touchend', (e) => {
-    if (!dedo) return; const t = e.changedTouches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y, rapido = Date.now() - dedo.t < 900; dedo = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && rapido) {
-      porDedo = Date.now(); x0 = null;
-      if (!negro.hidden) { negro.hidden = true; return; }
-      if (PUBLICO && sala.vivo) return;   // con sala, el celular sigue a la pantalla grande
-      if (dx < 0) adelante(); else atras();
-    }
-  }, { passive: true });
+  addEventListener('pointerdown', (e) => { if (e.target.closest('button,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables')) return; x0 = e.clientX; y0 = e.clientY; });
   addEventListener('pointerup', (e) => {
     if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (Date.now() - porDedo < 500 || (e.pointerType === 'touch' && Math.abs(dx) > 45)) return;   // ese gesto ya lo tomó el dedo
     if (!negro.hidden) { negro.hidden = true; return; }
     if (PUBLICO && sala.vivo) return;   // en el celular, con sala, se sigue a la pantalla grande
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) adelante(); else atras(); }
@@ -857,24 +833,23 @@
         <div class="mj-tarjeta-bd"><p>${tit[1]}</p><div class="cifras"><div class="cifra"><b>${t.pts}</b><span>puntos</span></div><div class="cifra"><b>${t.ac}/${N}</b><span>aciertos</span></div></div>
         <p class="jg-mira">Mirá el ranking en la pantalla grande.</p></div></div>`;
     } else {
-      /* la devolución, al instante: apenas toca, el celular marca la correcta y, si erró, la suya (02/12) */
-      const ops = r.opciones.map((op, j) => { let c = ''; if (s.fase === 'revelado' || mia) { if (j === r.correcta) c = ' bien'; else if (mia && mia.op === j) c = ' mal'; }
+      const ops = r.opciones.map((op, j) => { let c = ''; if (s.fase === 'revelado') { if (j === r.correcta) c = ' bien'; else if (mia && mia.op === j) c = ' mal'; } else if (mia && mia.op === j) c = ' elegida';
         return `<button type="button" class="op${c}" data-op="${j}"${mia || s.fase === 'revelado' ? ' disabled' : ''}><i>${LETRAS[j]}</i><span>${esc(op)}</span></button>`; }).join('');
-      const pie = s.fase === 'revelado' || mia ? (r.dato ? `<p class="j1-dato">${md(r.dato)}</p>` : '') : '';
+      const pie = s.fase === 'revelado' ? (r.dato ? `<p class="j1-dato">${md(r.dato)}</p>` : '') : mia ? '<p class="jg-mira">¡Listo! Esperá a que se revele en la pantalla grande.</p>' : '';
       carta = `<div class="mj-tarjeta dice"><div class="mj-tarjeta-hd"><small>Ronda ${ronda + 1} de ${N} · ¿Qué hay detrás de los puntos?</small>${r.pista ? `<h2><span class="j1-lampara" aria-hidden="true"></span>${esc(r.pista)}</h2>` : '<h2>¿Qué programa es?</h2>'}</div>
         <div class="mj-tarjeta-bd"><div class="jg-ops">${ops}</div>${pie}</div></div>`;
     }
-    const v = mia ? puntosDe(r, mia) : 0, ve = s.fase === 'revelado' || !!mia;
+    const v = s.fase === 'revelado' && mia ? puntosDe(r, mia) : 0;
     o.innerHTML = `<div class="jg mj j1-jg">
       <div class="mj-hud">
         <div class="caja"><b>Ronda</b><span class="valor">${Math.min(ronda + 1, N)}<small>/${N}</small></span><span class="barra"><i style="width:${hecho / N * 100}%"></i></span></div>
         <div class="caja"><b>Puntos</b><span class="valor">${TROFEO}${t.pts}</span></div>
         <div class="caja caja-t"><b>Tiempo</b><span class="valor"><span id="j1-seg">${Math.max(0, Math.ceil(seg - pasado))}</span><small>s</small></span><span class="barra"><i id="j1-barra" style="width:${Math.max(0, 1 - pasado / seg) * 100}%"></i></span></div>
       </div>
-      <div class="j1-escena ${mia ? 'revelado' : s.fase}">${r.imagen ? `<img src="${esc(r.imagen)}" alt="">` : ''}<div class="j1-tapa" style="--seg:${seg}s;animation-delay:-${Math.min(pasado, seg).toFixed(2)}s"></div>
-        <div class="mj-banda${ve ? ' ve' : ''}"><b>${ve ? (mia ? (v ? `¡Bien! +${v}` : 'Esta no') : 'Sin respuesta') : ''}</b><span>${ve ? (v ? `Llevás ${t.pts} puntos` : `Era ${esc(r.opciones[r.correcta])}`) : ''}</span></div></div>
+      <div class="j1-escena ${s.fase}">${r.imagen ? `<img src="${esc(r.imagen)}" alt="">` : ''}<div class="j1-tapa" style="--seg:${seg}s;animation-delay:-${Math.min(pasado, seg).toFixed(2)}s"></div>
+        <div class="mj-banda${s.fase === 'revelado' ? ' ve' : ''}"><b>${s.fase === 'revelado' ? (mia ? (v ? `¡Bien! +${v}` : 'Esta no') : 'Sin respuesta') : ''}</b><span>${s.fase === 'revelado' ? (v ? `Llevás ${t.pts} puntos` : `Era ${esc(r.opciones[r.correcta])}`) : ''}</span></div></div>
       <div class="jg-carta">${carta}</div></div>`;
-    if (mia) setTimeout(() => { const bd = o.querySelector('.mj-banda'); if (bd) bd.classList.remove('ve'); }, 2600);
+    if (s.fase === 'revelado' && mia) setTimeout(() => { const bd = o.querySelector('.mj-banda'); if (bd) bd.classList.remove('ve'); }, 2600);
     if (s.fase === 'armando') j1Reloj = setInterval(() => { const q = Math.max(0, seg - (Date.now() - tMiRonda[ronda]) / 1000), e1 = o.querySelector('#j1-seg'), e2 = o.querySelector('#j1-barra'); if (e1) e1.textContent = Math.ceil(q); if (e2) e2.style.width = (q / seg * 100) + '%'; if (!q) clearInterval(j1Reloj); }, 250);
     o.querySelectorAll('.jg-ops button:not([disabled])').forEach((bt) => bt.addEventListener('click', () => {
       miRespuesta[ronda] = { op: +bt.dataset.op, dt: Date.now() - tMiRonda[ronda] }; sala.responder(ronda, +bt.dataset.op); pintarResponder(); }));
@@ -885,11 +860,7 @@
     d.innerHTML = `<p class="tag">${esc(C.marca || 'Área de Aprendizaje')}</p><h2>Sumate a la presentación</h2><p>Vas a ver en tu celular lo mismo que la pantalla grande, y vas a poder jugar.</p>
       <label for="apodo" style="font-size:14px;color:var(--gris)">¿Cómo te mostramos si ganás? (opcional)</label><input id="apodo" maxlength="24" autocomplete="nickname" placeholder="Tu nombre o apodo"><button type="button" id="entrar">Entrar</button>`;
     document.body.appendChild(d);
-    try { const n0 = localStorage.getItem('puntos-nombre'); if (n0) $('#apodo').value = n0; } catch (e) { /* sin almacenamiento */ }
-    $('#entrar').addEventListener('click', () => {
-      /* el nombre se guarda: si la sala todavía no terminó de conectarse, lo manda apenas esté (antes se perdía y el ranking decía «Alguien») */
-      const v = $('#apodo').value.trim().slice(0, 24); sala.miNombre = v; try { localStorage.setItem('puntos-nombre', v); } catch (e) { /* sin almacenamiento */ }
-      if (sala.unirse) sala.unirse(v); d.remove(); });
+    $('#entrar').addEventListener('click', () => { const v = $('#apodo').value.trim().slice(0, 24); sala.unirse && sala.unirse(v); d.remove(); });
   }
 
   /* ── PARA LAS HERRAMIENTAS DEL KIT ───────────────────────────────────────── */

@@ -798,13 +798,3 @@ body .mosaico.en-columnas .tile .tt,body .mosaico.en-columnas .tile .tt b{color:
 .reloj .fondo-r{stroke:#C6D1DE}.reloj .arco{stroke:#006EA0}
 .jg-ops .op:disabled{opacity:.55}
 .jg-ops .op.elegida:disabled,.jg-ops .op.bien:disabled,.jg-ops .op.mal:disabled{opacity:1}
-
-/* la computadora conectada pero sin permiso de presentadora (no está en config/presentadoras) */
-body.sin-permiso #banda .vivo{background:#E4251E!important}
-body.sin-permiso #banda .vivo::after{content:'Sin permiso de presentadora · tecla U'}
-@media (orientation:portrait){.planb{font-size:max(11px,3.2vw)!important;line-height:1.35}}
-@media (orientation:landscape) and (max-height:500px){.qr p,.planb{font-size:max(11px,2.9vh)!important}}
-/* el botón de bajar el PDF en el celular (02/12) */
-.btn-pdf{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;margin-top:1vh;padding:12px 20px;border-radius:99px;background:#FFFFFF;color:#006EA0;font:700 max(15px,min(2.4vh,1.3vw)) 'Roboto';text-decoration:none;box-shadow:0 5px 0 rgba(30,45,70,.25);pointer-events:auto}
-.btn-pdf svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.btn-pdf:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(30,45,70,.25)}
