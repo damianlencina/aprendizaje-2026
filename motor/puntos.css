@@ -798,3 +798,7 @@ body .mosaico.en-columnas .tile .tt,body .mosaico.en-columnas .tile .tt b{color:
 .reloj .fondo-r{stroke:#C6D1DE}.reloj .arco{stroke:#006EA0}
 .jg-ops .op:disabled{opacity:.55}
 .jg-ops .op.elegida:disabled,.jg-ops .op.bien:disabled,.jg-ops .op.mal:disabled{opacity:1}
+
+/* la computadora conectada pero sin permiso de presentadora (no está en config/presentadoras) */
+body.sin-permiso #banda .vivo{background:#E4251E!important}
+body.sin-permiso #banda .vivo::after{content:'Sin permiso de presentadora · tecla U'}

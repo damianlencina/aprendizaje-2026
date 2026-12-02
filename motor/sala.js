@@ -52,7 +52,9 @@ window.SalaPuntos = async function (C, M) {
       if (!M.PUBLICO) { const a = M.actual(); S.publicarEstado({ i: a.i, k: a.k, ronda: M.rondaAbierta ? M.rondaAbierta(a.i, a.k) : null }); }
     });
     raiz.child('publico').on('value', (s) => ponerPublico(s.val()));
-    S.publicarEstado = (e) => { if (!M.PUBLICO) raiz.child('estado').set({ i: e.i, k: e.k, ronda: e.ronda == null ? null : 'r' + e.ronda, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => {}); };
+    /* si esta computadora no está en config/presentadoras, Firebase rechaza el estado: la banda lo dice (y la tecla U da el id) */
+    S.publicarEstado = (e) => { if (!M.PUBLICO) raiz.child('estado').set({ i: e.i, k: e.k, ronda: e.ronda == null ? null : 'r' + e.ronda, t: firebase.database.ServerValue.TIMESTAMP })
+      .then(() => document.body.classList.remove('sin-permiso')).catch(() => document.body.classList.add('sin-permiso')); };
     const aplicarEstado0 = aplicarEstado;
     raiz.child('estado').on('value', (s) => { const v = s.val(); if (v && typeof v.ronda === 'string') v.ronda = +v.ronda.slice(1); aplicarEstado0(v); });
     S.unirse = (nombre) => { miNombre = nombre || ''; const r = raiz.child('publico/' + uid); r.set({ nombre: nombre || '', t: firebase.database.ServerValue.TIMESTAMP }); r.onDisconnect().remove(); };
