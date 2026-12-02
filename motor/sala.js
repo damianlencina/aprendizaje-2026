@@ -24,7 +24,8 @@ window.SalaPuntos = async function (C, M) {
   };
   const ponerRespuestas = (r) => { S.respuestas = r || {}; M.pintarJuego(); };
   const ponerPublico = (pub) => {
-    S.nombres = {}; Object.entries(pub || {}).forEach(([k, v]) => { S.nombres[k] = String((v && v.nombre) || '').slice(0, 24); });
+    /* los nombres se acumulan: si alguien se desconecta, su nombre queda para el ranking */
+    S.nombres = S.nombres || {}; Object.entries(pub || {}).forEach(([k, v]) => { const n = String((v && v.nombre) || '').slice(0, 24); if (n) S.nombres[k] = n; });
     S.personas = Object.keys(pub || {}).length; M.pintarJuego();
     if (!M.PUBLICO && C.paradas[M.actual().i] && C.paradas[M.actual().i].tipo === 'sumate') M.formar();
   };
@@ -44,7 +45,7 @@ window.SalaPuntos = async function (C, M) {
     if (!cred) { marcarVivo(false); return; }
     S.motivo = 'sin respuesta de la base';
     const uid = cred.user.uid, db = app.database(), raiz = db.ref('salas/' + id);
-    let miNombre = null;
+    let miNombre = S.miNombre != null ? S.miNombre : null;
     db.ref('.info/connected').on('value', (s) => {
       const con = !!s.val(); marcarVivo(con);
       if (!con) return;
@@ -58,9 +59,11 @@ window.SalaPuntos = async function (C, M) {
     const aplicarEstado0 = aplicarEstado;
     raiz.child('estado').on('value', (s) => { const v = s.val(); if (v && typeof v.ronda === 'string') v.ronda = +v.ronda.slice(1); aplicarEstado0(v); });
     S.unirse = (nombre) => { miNombre = nombre || ''; const r = raiz.child('publico/' + uid); r.set({ nombre: nombre || '', t: firebase.database.ServerValue.TIMESTAMP }); r.onDisconnect().remove(); };
+    if (S.miNombre != null && M.PUBLICO) S.unirse(S.miNombre);
     raiz.child('juegos').on('value', (s) => { S.juegos = s.val() || {}; M.pintarJuego(); });
-    S.enviarJuego = (r) => { raiz.child('juegos/' + uid).set({ aciertos: r.aciertos, ms: r.ms, fin: !!r.fin, sectores: r.sectores || {} }).catch(() => {}); };
-    S.responder = (ronda, op) => { const dt = Date.now() - (tInicioRonda[ronda] || Date.now()); raiz.child(`respuestas/r${ronda}/${uid}`).set({ op, dt }).catch(() => {}); };
+    /* el nombre viaja también con cada resultado y cada respuesta: el ranking no depende de la lista de conectados */
+    S.enviarJuego = (r) => { raiz.child('juegos/' + uid).set({ aciertos: r.aciertos, ms: r.ms, fin: !!r.fin, sectores: r.sectores || {}, nombre: miNombre || '' }).catch(() => {}); };
+    S.responder = (ronda, op) => { const dt = Date.now() - (tInicioRonda[ronda] || Date.now()); raiz.child(`respuestas/r${ronda}/${uid}`).set({ op, dt, nombre: miNombre || '' }).catch(() => {}); };
     /* las respuestas llegan como { r0: {...}, r1: {...} }: el motor las quiere por número de ronda */
     raiz.child('respuestas').on('value', (s) => { const v = s.val() || {}, out = {}; Object.keys(v).forEach((k) => { out[+k.slice(1)] = v[k]; }); ponerRespuestas(out); });
     S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (en Firebase va en config → presentadoras, como clave, con el valor true):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';

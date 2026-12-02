@@ -108,9 +108,9 @@ window.PUNTOS = {
       titulo: '¿Qué hay detrás __de los puntos?__',
       intro: 'Detrás de los puntos hay algo del año. Los puntos se van a ir cayendo: **adiviná qué programa es antes de verlo entero.**',
       rondas: [
-        { segundos: 12, imagen: 'img/banco/escena-elearning.svg', pista: 'Se aprende desde la computadora o el celular, cada uno a su ritmo.', opciones: ['Escuela de carnicería', 'Cursos e-learning', 'Inducción de línea', 'Zona E'], correcta: 1, dato: '**12 cursos nuevos y 5 actualizados.**' },
-        { segundos: 12, imagen: 'img/banco/escena-liderazgo.svg', pista: 'Para quienes guían a otros en la sucursal.', opciones: ['Escuela de verdulería', 'Programas de Liderazgo Sucursal', 'Inducción virtual', 'Edu Point'], correcta: 1, dato: '**386 colaboradores** en los programas de Liderazgo Sucursal.' },
-        { segundos: 12, imagen: 'img/banco/escena-cajas.svg', pista: 'Productos, códigos y cobro: el último paso de cada compra.', opciones: ['Formación Comercial NOA', 'Manuales de estilo', 'Capacitación en Cajas', 'Política de Formación'], correcta: 2, dato: '**1.039 personas** en el Curso de Cajas.' }
+        { segundos: 20, imagen: 'img/banco/escena-elearning.svg', pista: 'Se aprende desde la computadora o el celular, cada uno a su ritmo.', opciones: ['Escuela de carnicería', 'Cursos e-learning', 'Inducción de línea', 'Zona E'], correcta: 1, dato: '**12 cursos nuevos y 5 actualizados.**' },
+        { segundos: 20, imagen: 'img/banco/escena-liderazgo.svg', pista: 'Para quienes guían a otros en la sucursal.', opciones: ['Escuela de verdulería', 'Programas de Liderazgo Sucursal', 'Inducción virtual', 'Edu Point'], correcta: 1, dato: '**386 colaboradores** en los programas de Liderazgo Sucursal.' },
+        { segundos: 20, imagen: 'img/banco/escena-cajas.svg', pista: 'Productos, códigos y cobro: el último paso de cada compra.', opciones: ['Formación Comercial NOA', 'Manuales de estilo', 'Capacitación en Cajas', 'Política de Formación'], correcta: 2, dato: '**1.039 personas** en el Curso de Cajas.' }
       ],
       nota: 'Tres rondas. Cada una: clic y los puntos empiezan a caerse (12 s). Clic: se revela. Al final, quiénes acertaron primero.' },
 
@@ -222,7 +222,7 @@ window.PUNTOS = {
     { nombre: 'Un día en la sucursal', escena: 'claro', tipo: 'escenario', tag: 'Juego en vivo',
       titulo: 'Un día en __la sucursal__',
       instrucciones: 'Cada uno juega en su celular. Cinco personas de la sucursal (distintas en cada intento) necesitan algo: **tocá el programa del Área que las ayuda** y su sector se enciende.',
-      tituloJuego: 'Encendé la sucursal', segundos: 60, porPartida: 5,   // 5 de las 10 situaciones, al azar en cada intento (una por sector)
+      tituloJuego: 'Encendé la sucursal', segundosPorPregunta: 20, porPartida: 5,   // 20 s por situación; 5 de las 10, al azar en cada intento (una por sector)
       color: '#006EA0',
       consigna: 'Tocá el programa del Área que ayuda a cada persona',
       personajes: {   // [mujer, hombre] por sector: el cuerpo del banco vestido por tools/armar-personaje.mjs (a aprobar por Vane)
@@ -247,7 +247,7 @@ window.PUNTOS = {
         { sector: 'salon', quien: 'm', texto: 'Soy jefe y quiero dar el próximo paso.', opciones: ['Curso de Cajas', 'Programas de Liderazgo Sucursal', 'Inducción virtual'], correcta: 1, dato: '**34 postulantes a gerentes** en los programas de Liderazgo.' },
         { sector: 'salon', quien: 'f', texto: 'Busco los cursos que corresponden a mi puesto.', opciones: ['Rutas de aprendizaje', 'Escuela de verdulería', 'Refuerzo post firma'], correcta: 0, dato: 'Las **rutas de aprendizaje y cursos por puesto**, desarrolladas este año.' }
       ],
-      nota: 'Paso 1: abre el juego en los celulares (60 segundos, 5 situaciones al azar). Paso 2: el ranking. Sin sala en vivo, el botón «Probar el juego acá» lo juega en esta pantalla.' },
+      nota: 'Paso 1: abre el juego en los celulares (5 situaciones al azar, 20 segundos cada una). Paso 2: el ranking. Sin sala en vivo, el botón «Probar el juego acá» lo juega en esta pantalla.' },
 
     { nombre: '2026 en un vistazo', escena: 'noche', parte: false, tag: 'Así fue 2026', ancha: true,
       titulo: 'Un año de __personas que aprendieron.__',

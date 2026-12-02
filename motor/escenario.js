@@ -231,7 +231,9 @@ window.Escenario = (function () {
       const uno = [], vistos = new Set(); sit.forEach((s) => { if (!vistos.has(s.sector)) { vistos.add(s.sector); uno.push(s); } });
       sit = mezcla(mezcla(uno).concat(sit.filter((s) => !uno.includes(s))).slice(0, datos.porPartida));
     }
-    const total = datos.segundos || 120, N = sit.length, cor = datos.corazones || {};
+    /* `segundosPorPregunta` (02/12): cada situación tiene su reloj; si se acaba, cuenta como sin responder y pasa a la siguiente.
+       Sin él, un reloj para toda la partida (`segundos`). */
+    const porPreg = +datos.segundosPorPregunta || 0, total = porPreg || datos.segundos || 120, N = sit.length, cor = datos.corazones || {};
     const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
     cont.innerHTML = `<div class="jg mj" style="--cat:${esc(datos.color || '#006EA0')}">
       <div class="mj-hud">
@@ -247,7 +249,7 @@ window.Escenario = (function () {
     const $ = (s) => cont.querySelector(s), escenaEl = $('#jg-escena');
     const E = escena(escenaEl, datos), carta = $('#jg-carta');
     const res = { aciertos: 0, ms: 0, sectores: {}, fin: false, respuestas: [] };
-    let i = -1, t0 = 0, extra = 0, reloj = 0, cerrado = false, racha = 0, vidas = VIDAS;
+    let i = -1, t0 = 0, extra = 0, reloj = 0, cerrado = false, racha = 0, vidas = VIDAS, tPreg = 0, respondida = true;
     camara(E.svg, null, true);
     const pintarVidas = (pierde) => { $('#jg-vidas').innerHTML = [0, 1, 2].map((k) => { const ll = Math.max(0, Math.min(2, vidas - k * 2)); return `<span class="vida${pierde && k === Math.floor(vidas / 2) ? ' pierde' : ''}"><img class="v-vacio" src="${esc(cor.vacio || '')}" alt=""><span class="v-lleno" style="width:${ll * 50}%"><img src="${esc(cor.lleno || '')}" alt=""></span></span>`; }).join(''); };
     pintarVidas();
@@ -255,13 +257,25 @@ window.Escenario = (function () {
     if (op.salir) $('#jg-salir').onclick = () => { parar(); op.salir(); };
     let tBanda = 0;
     const banda = (t, x, ms = 1300) => { const b = $('#jg-banda'); b.querySelector('b').textContent = t; b.querySelector('span').textContent = x || ''; b.classList.add('ve'); clearTimeout(tBanda); tBanda = setTimeout(() => b.classList.remove('ve'), ms); };
-    const restan = () => Math.max(0, total + extra - (performance.now() - t0) / 1000);
-    const tick = () => { const q = restan(); $('#jg-seg').textContent = Math.ceil(q); $('#jg-barra').style.width = (q / (total + extra) * 100) + '%'; cont.classList.toggle('apurado', q < 15); if (!q) terminar(); };
+    const restan = () => porPreg ? Math.max(0, porPreg - (performance.now() - tPreg) / 1000) : Math.max(0, total + extra - (performance.now() - t0) / 1000);
+    const tick = () => {
+      if (porPreg && respondida) return;
+      const q = restan(); $('#jg-seg').textContent = Math.ceil(q); $('#jg-barra').style.width = (q / (porPreg || total + extra) * 100) + '%'; cont.classList.toggle('apurado', q < (porPreg ? 6 : 15));
+      if (!q) { if (porPreg) seAcabo(); else terminar(); }
+    };
+    /* se acabó el tiempo de esta pregunta: cuenta como sin responder (sin perder vida) y sigue */
+    function seAcabo() {
+      if (cerrado || respondida) return; respondida = true; racha = 0;
+      const s = sit[i]; carta.querySelectorAll('.jg-ops button').forEach((x) => { x.disabled = true; if (+x.dataset.j === s.correcta) x.classList.add('bien'); });
+      res.respuestas.push({ s: i, bien: false }); banda('¡Se acabó el tiempo!', 'Era: ' + s.opciones[s.correcta], 1800); SON.mal();
+      if (op.alAvanzar) op.alAvanzar({ aciertos: res.aciertos, ms: Math.round(performance.now() - t0), sectores: { ...res.sectores }, fin: false });
+      setTimeout(siguiente, 2300);
+    }
     /* la tarjeta de inicio, como la de los minijuegos */
     const pj0 = (datos.personajes && datos.personajes.entrada && datos.personajes.entrada[1]) || '';
     carta.innerHTML = `<div class="mj-tarjeta"><div class="mj-tarjeta-hd"><small>${esc(datos.tag || 'Juego en vivo')}</small><h2>${esc(datos.tituloJuego || 'Encendé la sucursal')}</h2></div>
       <div class="mj-tarjeta-bd"><div class="inicio-cuerpo">${pj0 ? `<img src="${esc(pj0)}" alt="">` : ''}<p>${md(datos.instrucciones || '')}</p></div>
-      <div class="pasos"><div class="paso"><i>1</i><p><b>${N}</b> personas necesitan algo.</p></div><div class="paso"><i>2</i><p>Tocá el programa que las ayuda.</p></div><div class="paso"><i>3</i><p>Tres seguidas: <b>+5 s</b>. Cada error: <b>media vida</b>.</p></div></div>
+      <div class="pasos"><div class="paso"><i>1</i><p><b>${N}</b> personas necesitan algo.</p></div><div class="paso"><i>2</i><p>Tocá el programa que las ayuda.</p></div><div class="paso"><i>3</i><p>${porPreg ? `<b>${porPreg} s</b> por pregunta. Cada error: <b>media vida</b>.` : 'Tres seguidas: <b>+5 s</b>. Cada error: <b>media vida</b>.'}</p></div></div>
       <div class="acciones"><button type="button" class="btn" id="jg-go">Empezar</button></div></div></div>`;
     $('#jg-go').onclick = () => {
       audio(); carta.innerHTML = '<p class="jg-preg">La sucursal está abriendo…</p>';
@@ -276,7 +290,7 @@ window.Escenario = (function () {
     function siguiente() {
       i++;
       if (i >= N || cerrado) return terminar();
-      const s = sit[i];
+      const s = sit[i]; tPreg = performance.now(); respondida = false; if (porPreg) tick();
       /* la diapo nueva entra de costado; la anterior sale */
       const caja = $('#jg-diapos'), vieja = caja.firstElementChild, nueva = document.createElement('div');
       nueva.className = 'jg-diapo entra'; caja.appendChild(nueva);
@@ -293,6 +307,7 @@ window.Escenario = (function () {
     }
     function responder(j, b, ev) {
       if (cerrado) return;
+      if (respondida && porPreg) return; respondida = true;
       const s = sit[i], bien = j === s.correcta, P = D.gente[s.quien || 'f'];
       carta.querySelectorAll('.jg-ops button').forEach((x) => { x.disabled = true; if (+x.dataset.j === s.correcta) x.classList.add('bien'); });
       res.respuestas.push({ s: i, bien });
@@ -303,7 +318,7 @@ window.Escenario = (function () {
         const otro = D.gente[(s.quien || 'f') === 'f' ? 'm' : 'f']; otro.dataset.animo = 'feliz';
         P.dataset.animo = 'feliz'; P.classList.remove('salta'); void P.getBBox(); P.classList.add('salta');
         $('#jg-ok').textContent = res.aciertos; SON.bien(); if (ev) flota(cont, ev.clientX, ev.clientY, '+1', 'bien');
-        if (racha && racha % 3 === 0) { extra += 5; banda(`¡Racha de ${racha}!`, '+5 segundos'); SON.racha(); }
+        if (racha && racha % 3 === 0) { if (!porPreg) extra += 5; banda(`¡Racha de ${racha}!`, porPreg ? '¡Imparable!' : '+5 segundos'); SON.racha(); }
       } else {
         racha = 0; b.classList.add('mal'); P.dataset.animo = 'preocupado'; P.classList.remove('tiembla'); void P.getBBox(); P.classList.add('tiembla'); SON.mal();
         vidas--; pintarVidas(true); cont.classList.remove('golpe'); void cont.offsetWidth; cont.classList.add('golpe');
