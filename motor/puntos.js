@@ -784,23 +784,8 @@
   });
   let x0 = null, y0 = 0;
   addEventListener('pointerdown', (e) => { if (e.target.closest('button,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables')) return; x0 = e.clientX; y0 = e.clientY; });
-  /* DESLIZAR CON EL DEDO (02/12): con el dedo, el navegador del celular toma el deslizar de costado como un gesto suyo y
-     cancela los eventos de puntero; por eso el deslizar se escucha en los eventos táctiles. Izquierda: avanza; derecha: vuelve. */
-  const NO_GESTO = 'button,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables';
-  let dedo = null, porDedo = 0;
-  addEventListener('touchstart', (e) => { dedo = e.touches.length === 1 && !e.target.closest(NO_GESTO) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
-  addEventListener('touchend', (e) => {
-    if (!dedo) return; const t = e.changedTouches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y, rapido = Date.now() - dedo.t < 900; dedo = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && rapido) {
-      porDedo = Date.now(); x0 = null;
-      if (!negro.hidden) { negro.hidden = true; return; }
-      if (PUBLICO && sala.vivo) return;   // con sala, el celular sigue a la pantalla grande
-      if (dx < 0) adelante(); else atras();
-    }
-  }, { passive: true });
   addEventListener('pointerup', (e) => {
     if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (Date.now() - porDedo < 500 || (e.pointerType === 'touch' && Math.abs(dx) > 45)) return;   // ese gesto ya lo tomó el dedo
     if (!negro.hidden) { negro.hidden = true; return; }
     if (PUBLICO && sala.vivo) return;   // en el celular, con sala, se sigue a la pantalla grande
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) adelante(); else atras(); }

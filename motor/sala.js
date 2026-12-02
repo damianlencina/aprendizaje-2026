@@ -7,8 +7,7 @@
    · ENTRE PESTAÑAS del mismo navegador (BroadcastChannel): sin configuración, para probar en una computadora
      (una pestaña es la pantalla grande y otra, con #publico, hace de celular).
    Seguridad (Firebase): solo la computadora de quien presenta puede mover la presentación (su id va en
-   /config/presentadoras/<id> = true, una o varias computadoras; ver las reglas en GUIA-SALA.md); cada persona del público
-   escribe solo lo suyo. */
+   /config/presentadora, ver las reglas en GUIA-SALA.md); cada persona del público escribe solo lo suyo. */
 window.SalaPuntos = async function (C, M) {
   'use strict';
   const S = M.sala, cfg = C.sala || {}, id = (cfg.id || C.archivo || 'presentacion').replace(/[^a-z0-9-]/gi, '-');
@@ -28,7 +27,7 @@ window.SalaPuntos = async function (C, M) {
     S.personas = Object.keys(pub || {}).length; M.pintarJuego();
     if (!M.PUBLICO && C.paradas[M.actual().i] && C.paradas[M.actual().i].tipo === 'sumate') M.formar();
   };
-  const marcarVivo = (con) => { conectada = con; const ok = con && (hayEstado || !M.PUBLICO); S.vivo = ok; document.body.classList.toggle('en-vivo', ok && !M.PUBLICO && !!cfg.firebase); if (M.PUBLICO) { let e = document.querySelector('.estado-sala'); if (!e) { e = document.createElement('p'); e.className = 'estado-sala'; document.body.appendChild(e); } e.className = 'estado-sala' + (ok ? ' ok' : ''); e.innerHTML = `<i></i>${ok ? 'En vivo' : con ? 'Esperando a la presentadora' : 'Sin conexión' + (S.motivo ? ` · ${S.motivo}` : '')}`; } };
+  const marcarVivo = (con) => { conectada = con; const ok = con && (hayEstado || !M.PUBLICO); S.vivo = ok; document.body.classList.toggle('en-vivo', ok && !M.PUBLICO && !!cfg.firebase); if (M.PUBLICO) { let e = document.querySelector('.estado-sala'); if (!e) { e = document.createElement('p'); e.className = 'estado-sala'; document.body.appendChild(e); } e.className = 'estado-sala' + (ok ? ' ok' : ''); e.innerHTML = `<i></i>${ok ? 'En vivo' : con ? 'Esperando a la presentadora' : 'Sin conexión'}`; } };
 
   /* ── FIREBASE ─────────────────────────────────────────────────────────────── */
   if (cfg.firebase) {
@@ -37,12 +36,10 @@ window.SalaPuntos = async function (C, M) {
     try {
       await cargar(base + 'firebase-app-compat.js');
       await Promise.all([cargar(base + 'firebase-auth-compat.js'), cargar(base + 'firebase-database-compat.js')]);
-    } catch (e) { S.motivo = 'no carga Firebase (¿la red bloquea gstatic.com?)'; marcarVivo(false); return; }
+    } catch (e) { marcarVivo(false); return; }
     const app = firebase.initializeApp(cfg.firebase, 'puntos');
-    /* si falla la entrada anónima, el cartel dice por qué (p. ej. el dominio sin autorizar o el acceso anónimo apagado) */
-    const cred = await app.auth().signInAnonymously().catch((e) => { S.motivo = 'no se pudo entrar: ' + ((e && e.code) || 'error').replace('auth/', ''); return null; });
+    const cred = await app.auth().signInAnonymously().catch(() => null);
     if (!cred) { marcarVivo(false); return; }
-    S.motivo = 'sin respuesta de la base';
     const uid = cred.user.uid, db = app.database(), raiz = db.ref('salas/' + id);
     let miNombre = null;
     db.ref('.info/connected').on('value', (s) => {
@@ -52,9 +49,7 @@ window.SalaPuntos = async function (C, M) {
       if (!M.PUBLICO) { const a = M.actual(); S.publicarEstado({ i: a.i, k: a.k, ronda: M.rondaAbierta ? M.rondaAbierta(a.i, a.k) : null }); }
     });
     raiz.child('publico').on('value', (s) => ponerPublico(s.val()));
-    /* si esta computadora no está en config/presentadoras, Firebase rechaza el estado: la banda lo dice (y la tecla U da el id) */
-    S.publicarEstado = (e) => { if (!M.PUBLICO) raiz.child('estado').set({ i: e.i, k: e.k, ronda: e.ronda == null ? null : 'r' + e.ronda, t: firebase.database.ServerValue.TIMESTAMP })
-      .then(() => document.body.classList.remove('sin-permiso')).catch(() => document.body.classList.add('sin-permiso')); };
+    S.publicarEstado = (e) => { if (!M.PUBLICO) raiz.child('estado').set({ i: e.i, k: e.k, ronda: e.ronda == null ? null : 'r' + e.ronda, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => {}); };
     const aplicarEstado0 = aplicarEstado;
     raiz.child('estado').on('value', (s) => { const v = s.val(); if (v && typeof v.ronda === 'string') v.ronda = +v.ronda.slice(1); aplicarEstado0(v); });
     S.unirse = (nombre) => { miNombre = nombre || ''; const r = raiz.child('publico/' + uid); r.set({ nombre: nombre || '', t: firebase.database.ServerValue.TIMESTAMP }); r.onDisconnect().remove(); };
@@ -63,7 +58,7 @@ window.SalaPuntos = async function (C, M) {
     S.responder = (ronda, op) => { const dt = Date.now() - (tInicioRonda[ronda] || Date.now()); raiz.child(`respuestas/r${ronda}/${uid}`).set({ op, dt }).catch(() => {}); };
     /* las respuestas llegan como { r0: {...}, r1: {...} }: el motor las quiere por número de ronda */
     raiz.child('respuestas').on('value', (s) => { const v = s.val() || {}, out = {}; Object.keys(v).forEach((k) => { out[+k.slice(1)] = v[k]; }); ponerRespuestas(out); });
-    S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (en Firebase va en config → presentadoras, como clave, con el valor true):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';
+    S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (va en /config/presentadora):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';
       d.onclick = (e) => { if (e.target.id !== 'limpiar') d.remove(); }; document.body.appendChild(d);
       d.querySelector('#limpiar').onclick = () => Promise.all([raiz.child('respuestas').remove(), raiz.child('publico').remove(), raiz.child('estado').remove(), raiz.child('juegos').remove()]).then(() => { d.querySelector('#limpio').textContent = 'Listo.'; }).catch(() => { d.querySelector('#limpio').textContent = 'No se pudo: esta computadora no es la de quien presenta.'; }); };
     return;
