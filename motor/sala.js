@@ -7,7 +7,8 @@
    · ENTRE PESTAÑAS del mismo navegador (BroadcastChannel): sin configuración, para probar en una computadora
      (una pestaña es la pantalla grande y otra, con #publico, hace de celular).
    Seguridad (Firebase): solo la computadora de quien presenta puede mover la presentación (su id va en
-   /config/presentadora, ver las reglas en GUIA-SALA.md); cada persona del público escribe solo lo suyo. */
+   /config/presentadoras/<id> = true, una o varias computadoras; ver las reglas en GUIA-SALA.md); cada persona del público
+   escribe solo lo suyo. */
 window.SalaPuntos = async function (C, M) {
   'use strict';
   const S = M.sala, cfg = C.sala || {}, id = (cfg.id || C.archivo || 'presentacion').replace(/[^a-z0-9-]/gi, '-');
@@ -58,7 +59,7 @@ window.SalaPuntos = async function (C, M) {
     S.responder = (ronda, op) => { const dt = Date.now() - (tInicioRonda[ronda] || Date.now()); raiz.child(`respuestas/r${ronda}/${uid}`).set({ op, dt }).catch(() => {}); };
     /* las respuestas llegan como { r0: {...}, r1: {...} }: el motor las quiere por número de ronda */
     raiz.child('respuestas').on('value', (s) => { const v = s.val() || {}, out = {}; Object.keys(v).forEach((k) => { out[+k.slice(1)] = v[k]; }); ponerRespuestas(out); });
-    S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (va en /config/presentadora):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';
+    S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (en Firebase va en config → presentadoras, como clave, con el valor true):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';
       d.onclick = (e) => { if (e.target.id !== 'limpiar') d.remove(); }; document.body.appendChild(d);
       d.querySelector('#limpiar').onclick = () => Promise.all([raiz.child('respuestas').remove(), raiz.child('publico').remove(), raiz.child('estado').remove(), raiz.child('juegos').remove()]).then(() => { d.querySelector('#limpio').textContent = 'Listo.'; }).catch(() => { d.querySelector('#limpio').textContent = 'No se pudo: esta computadora no es la de quien presenta.'; }); };
     return;
