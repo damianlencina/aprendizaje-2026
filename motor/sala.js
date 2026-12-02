@@ -66,9 +66,28 @@ window.SalaPuntos = async function (C, M) {
     S.responder = (ronda, op) => { const dt = Date.now() - (tInicioRonda[ronda] || Date.now()); raiz.child(`respuestas/r${ronda}/${uid}`).set({ op, dt, nombre: miNombre || '' }).catch(() => {}); };
     /* las respuestas llegan como { r0: {...}, r1: {...} }: el motor las quiere por número de ronda */
     raiz.child('respuestas').on('value', (s) => { const v = s.val() || {}, out = {}; Object.keys(v).forEach((k) => { out[+k.slice(1)] = v[k]; }); ponerRespuestas(out); });
-    S.mostrarId = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:90vw'; d.innerHTML = '<b>Id de esta computadora</b> (en Firebase va en config → presentadoras, como clave, con el valor true):<br><code style="font-size:18px;user-select:all">' + uid + '</code><br><br><button type="button" id="limpiar" style="font:700 15px Roboto,sans-serif;padding:10px 14px;background:#006EA0;color:#EBF0FF;border:0;cursor:pointer">Borrar las respuestas y el público del ensayo</button> <span id="limpio"></span><br><small>Tocá afuera del botón para cerrar.</small>';
-      d.onclick = (e) => { if (e.target.id !== 'limpiar') d.remove(); }; document.body.appendChild(d);
-      d.querySelector('#limpiar').onclick = () => Promise.all([raiz.child('respuestas').remove(), raiz.child('publico').remove(), raiz.child('estado').remove(), raiz.child('juegos').remove()]).then(() => { d.querySelector('#limpio').textContent = 'Listo.'; }).catch(() => { d.querySelector('#limpio').textContent = 'No se pudo: esta computadora no es la de quien presenta.'; }); };
+    /* la tecla U: el id de esta computadora, para ponerla en config/presentadoras. El cuadro no hace avanzar la
+       presentación (antes, el clic para seleccionar el código pasaba de pantalla) y trae «Copiar el código». */
+    S.mostrarId = () => {
+      const viejo = document.getElementById('id-compu'); if (viejo) viejo.remove();
+      const d = document.createElement('div'); d.id = 'id-compu';
+      d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:#EBF0FF;color:#1E2D46;padding:24px 28px;font:16px Roboto,sans-serif;max-width:92vw;border-radius:14px;box-shadow:0 2vh 6vh rgba(10,20,40,.35)';
+      const btn = 'font:700 15px Roboto,sans-serif;padding:10px 14px;border:0;border-radius:8px;cursor:pointer;margin:6px 6px 0 0';
+      d.innerHTML = '<b>Id de esta computadora</b><br><small>En Firebase va en config → presentadoras, como clave, con el valor true.</small><br>'
+        + '<code style="display:block;margin:12px 0;padding:10px 12px;background:#FFFFFF;border-radius:8px;font-size:18px;user-select:all;word-break:break-all">' + uid + '</code>'
+        + '<button type="button" id="copiar-id" style="' + btn + 'background:#006EA0;color:#FFFFFF">Copiar el código</button>'
+        + '<button type="button" id="limpiar" style="' + btn + 'background:#DCE3EC;color:#1E2D46">Borrar las respuestas y el público del ensayo</button>'
+        + '<button type="button" id="cerrar-id" style="' + btn + 'background:#1E2D46;color:#FFFFFF">Cerrar</button> <span id="limpio"></span>';
+      ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend'].forEach((t) => d.addEventListener(t, (e) => e.stopPropagation()));
+      document.body.appendChild(d);
+      d.querySelector('#cerrar-id').onclick = () => d.remove();
+      d.querySelector('#copiar-id').onclick = () => {
+        const listo = () => { d.querySelector('#copiar-id').textContent = '¡Copiado!'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(uid).then(listo).catch(() => { const r = document.createRange(); r.selectNodeContents(d.querySelector('code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); listo(); });
+        else { const r = document.createRange(); r.selectNodeContents(d.querySelector('code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); listo(); }
+      };
+      d.querySelector('#limpiar').onclick = () => Promise.all([raiz.child('respuestas').remove(), raiz.child('publico').remove(), raiz.child('estado').remove(), raiz.child('juegos').remove()]).then(() => { d.querySelector('#limpio').textContent = 'Listo.'; }).catch(() => { d.querySelector('#limpio').textContent = 'No se pudo: esta computadora no es la de quien presenta.'; });
+    };
     return;
   }
 

@@ -792,10 +792,10 @@
     else if (k === 'Escape' && indice.classList.contains('on')) cerrarIndice();
   });
   let x0 = null, y0 = 0;
-  addEventListener('pointerdown', (e) => { if (e.target.closest('button,a,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables')) return; x0 = e.clientX; y0 = e.clientY; });
+  addEventListener('pointerdown', (e) => { if (e.target.closest('button,a,input,#unirse,#id-compu,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables')) return; x0 = e.clientX; y0 = e.clientY; });
   /* DESLIZAR CON EL DEDO (02/12): con el dedo, el navegador del celular toma el deslizar de costado como un gesto suyo y
      cancela los eventos de puntero; por eso el deslizar se escucha en los eventos táctiles. Izquierda: avanza; derecha: vuelve. */
-  const NO_GESTO = 'button,a,input,#unirse,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables';
+  const NO_GESTO = 'button,a,input,#unirse,#id-compu,.responder,.suc-caja,.jg-cel,#menu,#indice,.tocables';
   let dedo = null, porDedo = 0;
   addEventListener('touchstart', (e) => { dedo = e.touches.length === 1 && !e.target.closest(NO_GESTO) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
   addEventListener('touchend', (e) => {
