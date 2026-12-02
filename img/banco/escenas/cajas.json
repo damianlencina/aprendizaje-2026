@@ -1,0 +1,5 @@
+{ "ancho": 800, "alto": 720, "titulo": "Una cajera de COTO en la caja",
+  "capas": [
+    { "svg": "../cajera.svg", "x": 300, "y": 30, "alto": 640 },
+    { "mueble": "caja", "x": 90, "y": 420, "ancho": 640 }
+  ] }

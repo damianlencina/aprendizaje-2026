@@ -1,0 +1,7 @@
+{ "ancho": 800, "alto": 720, "titulo": "Una jefa de sucursal con su equipo",
+  "capas": [
+    { "mueble": "pizarra", "x": 540, "y": 40, "ancho": 220 },
+    { "svg": "../cajero.svg", "x": 80, "y": 90, "alto": 580 },
+    { "svg": "../repositora.svg", "x": 430, "y": 70, "alto": 600 },
+    { "svg": "../jefa.svg", "x": 255, "y": 60, "alto": 640 }
+  ] }

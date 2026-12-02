@@ -1,0 +1,6 @@
+{ "ancho": 800, "alto": 720, "titulo": "Una colaboradora de COTO rindiendo un curso en la computadora",
+  "capas": [
+    { "svg": "../ingresante-f.svg", "x": 150, "y": 30, "alto": 640 },
+    { "mueble": "escritorio", "x": 50, "y": 390, "ancho": 700, "panel": true },
+    { "mueble": "compu", "x": 360, "y": 390, "ancho": 320 }
+  ] }
