@@ -28,7 +28,7 @@ window.SalaPuntos = async function (C, M) {
     S.personas = Object.keys(pub || {}).length; M.pintarJuego();
     if (!M.PUBLICO && C.paradas[M.actual().i] && C.paradas[M.actual().i].tipo === 'sumate') M.formar();
   };
-  const marcarVivo = (con) => { conectada = con; const ok = con && (hayEstado || !M.PUBLICO); S.vivo = ok; document.body.classList.toggle('en-vivo', ok && !M.PUBLICO && !!cfg.firebase); if (M.PUBLICO) { let e = document.querySelector('.estado-sala'); if (!e) { e = document.createElement('p'); e.className = 'estado-sala'; document.body.appendChild(e); } e.className = 'estado-sala' + (ok ? ' ok' : ''); e.innerHTML = `<i></i>${ok ? 'En vivo' : con ? 'Esperando a la presentadora' : 'Sin conexión'}`; } };
+  const marcarVivo = (con) => { conectada = con; const ok = con && (hayEstado || !M.PUBLICO); S.vivo = ok; document.body.classList.toggle('en-vivo', ok && !M.PUBLICO && !!cfg.firebase); if (M.PUBLICO) { let e = document.querySelector('.estado-sala'); if (!e) { e = document.createElement('p'); e.className = 'estado-sala'; document.body.appendChild(e); } e.className = 'estado-sala' + (ok ? ' ok' : ''); e.innerHTML = `<i></i>${ok ? 'En vivo' : con ? 'Esperando a la presentadora' : 'Sin conexión' + (S.motivo ? ` · ${S.motivo}` : '')}`; } };
 
   /* ── FIREBASE ─────────────────────────────────────────────────────────────── */
   if (cfg.firebase) {
@@ -37,10 +37,12 @@ window.SalaPuntos = async function (C, M) {
     try {
       await cargar(base + 'firebase-app-compat.js');
       await Promise.all([cargar(base + 'firebase-auth-compat.js'), cargar(base + 'firebase-database-compat.js')]);
-    } catch (e) { marcarVivo(false); return; }
+    } catch (e) { S.motivo = 'no carga Firebase (¿la red bloquea gstatic.com?)'; marcarVivo(false); return; }
     const app = firebase.initializeApp(cfg.firebase, 'puntos');
-    const cred = await app.auth().signInAnonymously().catch(() => null);
+    /* si falla la entrada anónima, el cartel dice por qué (p. ej. el dominio sin autorizar o el acceso anónimo apagado) */
+    const cred = await app.auth().signInAnonymously().catch((e) => { S.motivo = 'no se pudo entrar: ' + ((e && e.code) || 'error').replace('auth/', ''); return null; });
     if (!cred) { marcarVivo(false); return; }
+    S.motivo = 'sin respuesta de la base';
     const uid = cred.user.uid, db = app.database(), raiz = db.ref('salas/' + id);
     let miNombre = null;
     db.ref('.info/connected').on('value', (s) => {
