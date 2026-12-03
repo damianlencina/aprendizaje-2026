@@ -901,8 +901,13 @@
     try { const n0 = localStorage.getItem('puntos-nombre'); if (n0) $('#apodo').value = n0; } catch (e) { /* sin almacenamiento */ }
     $('#entrar').addEventListener('click', () => {
       /* el nombre se guarda: si la sala todavía no terminó de conectarse, lo manda apenas esté (antes se perdía y el ranking decía «Alguien») */
-      const v = $('#apodo').value.trim().slice(0, 24); sala.miNombre = v; try { localStorage.setItem('puntos-nombre', v); } catch (e) { /* sin almacenamiento */ }
+      const v = $('#apodo').value.trim().slice(0, 24); sala.miNombre = v; try { localStorage.setItem('puntos-nombre', v); sessionStorage.setItem('puntos-dentro', '1'); } catch (e) { /* sin almacenamiento */ }
       if (sala.unirse) sala.unirse(v); d.remove(); });
+    /* 03/12: si el celular recarga la página (se bloqueó la pantalla, deslizó para abajo sin querer), vuelve solo con
+       su nombre: antes el cartel de «Entrar» tapaba el juego hasta que lo tocaba otra vez. Solo en la misma pestaña
+       (sessionStorage): quien escanea el QR de nuevo ve el cartel, con su nombre ya escrito. */
+    let dentro = false; try { dentro = sessionStorage.getItem('puntos-dentro') === '1'; } catch (e) { /* sin almacenamiento */ }
+    if (dentro) $('#entrar').click();
   }
 
   /* ── PARA LAS HERRAMIENTAS DEL KIT ───────────────────────────────────────── */
