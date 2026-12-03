@@ -6,7 +6,7 @@ window.PUNTOS = {
   duracion: 15,   // minutos: el reloj de ensayo de las notas
   musica: 'audio/musica.mp3',   // la del Informe e-learning 2026: suena con el botón de música del menú (o la tecla S)
   foto: 'img/equipo.jpg',
-  ilustraciones: { colaborador: 'img/banco/colaborador-saluda.webp' },
+  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO saludando' },
   sala: {
     id: 'aprendizaje-2026',
     // el proyecto de Firebase «Aprendizaje 2026» (02/12). Estos datos no son secretos: la seguridad la ponen las
@@ -27,10 +27,9 @@ window.PUNTOS = {
   paradas: [
     { nombre: 'Apertura', escena: 'noche', tag: 'Área de Aprendizaje · COTO · 2026', forma: { tipo: 'nube' },
       titulo: 'Detrás de cada número, __una persona.__',
-      bajada: 'Un año del Área de Aprendizaje contado así: cada punto es una persona que aprendió con nosotros.',
+      bajada: 'Un año del Área de Aprendizaje, donde cada punto es una persona que acompañamos en su formación.',
       pasos: [{ forma: { tipo: 'heroe' }, auto: 2600 }],
-      detalles: [{ en: 1, t: 'Como él: **un colaborador de COTO.**' }],
-      nota: 'Arrancamos con la idea: cada punto es una persona. Un punto se acerca solo y es un colaborador.' },
+      nota: 'Arrancamos con la idea: cada punto es una persona. Los puntos se acercan y son una colaboradora y un colaborador.' },
 
     { nombre: 'Sumate', escena: 'azul', tipo: 'sumate', tag: 'En vivo', forma: { tipo: 'publico' }, sinZona: false,
       titulo: 'Sumate desde __tu celular.__',
@@ -41,36 +40,34 @@ window.PUNTOS = {
       titulo: 'El primer día __cuenta.__', bajada: 'Cómo recibimos a quienes entran a COTO y los preparamos para su puesto.', nota: 'Parte 1: llegar (unos 3 minutos; el reloj debería ir por 4:30 al terminar). Inducciones, Cajas y Auxiliares.' },
 
     { nombre: 'Inducciones', escena: 'papel', numero: '3.340', tag: 'La puerta de entrada', programa: 'Inducción de línea',
-      frase: '**inducciones** ((este año: así empieza cada persona en COTO.))', ley: '1 punto = 1 inducción',
+      frase: '**inducciones.**', ley: '1 punto = 1 inducción',
       forma: { tipo: 'espiral', n: 3340, entrada: 'centro' },
-      pasos: [{ forma: { tipo: 'espiral', n: 3340, aparte: { n: 70, c: 'azul', etq: 'virtuales · interior' } } }],
-      detalles: [{ en: 1, n: '70', t: 'Implementamos la **inducción virtual** para los ingresos del interior.' }],
+      pasos: [{ forma: { tipo: 'espiral', n: 3340, aparte: { n: 70, c: 'azul', etq: '**inducción virtual** en el interior' } } }],
       nota: '3.340 inducciones de línea. Clic: la inducción virtual del interior, 70 (aparte, no se suma).' },
 
-    { nombre: 'Cajas', escena: 'claro', numero: '1.039', tag: 'Para el puesto', programa: 'Curso de Cajas',
-      frase: '**personas** ((lo hicieron, presencial y virtual.))', ley: '1 punto = 1 persona',
+    { nombre: 'Cajas', escena: 'claro', numero: '1.039', tag: 'Formación de línea', programa: 'Curso de Cajas',
+      ley: '1 punto = 1 persona',
       forma: { tipo: 'bloque', n: 1039, entrada: 'ola', estilo: 'd' },
       pasos: [
         { forma: { tipo: 'espiral', n: 1039, segmentos: [{ n: 666, c: 'medio' }, { n: 25, c: 'claro' }, { n: 236, c: 'azul' }, { n: 112, c: 'gris' }] } }
       ],
       detalles: [
-        { en: 1, n: '927', t: '**Presencial:** [[medio]]666 ingresos, [[claro]]25 pase de sector y [[azul]]236 interiores.' },
-        { en: 1, n: '112', t: '**Virtual,** para el interior.', c: 'gris' },
-        { en: 1, t: '**Y además acompañamos:** refuerzo del primer mes (194), refuerzo post firma (26), visitas a sucursales de mejora continua (202) y Zona E (102).' }
+        { en: 1, n: '927', t: '**presencial**' },
+        { en: 1, n: '112', t: '**virtual**', c: 'gris' }
       ],
-      nota: '1.039 en el curso de Cajas. Clic: presencial, virtual y las otras acciones (no se suman al total).' },
+      nota: '1.039 en el Curso de Cajas. Clic: 927 presencial (666 ingresos, 25 pase de sector y 236 interiores) y 112 virtual. Si preguntan: además, refuerzo del primer mes (194), refuerzo post firma (26), visitas de mejora continua (202) y Zona E (102), que no se suman.' },
 
-    { nombre: 'Auxiliares', escena: 'azul', layout: 'invertida', numero: '303', tag: 'En las sucursales', programa: 'Programa de Auxiliares',
+    { nombre: 'Auxiliares', escena: 'azul', layout: 'invertida', numero: '303', tag: 'Liderazgo', programa: 'Programa de Auxiliares',
       frase: '**auxiliares** ((pasaron por el programa.))',
       forma: { tipo: 'sucursales', n: 303, sitios: 33, etqSitios: '**33 sucursales** completadas', entrada: 'ola' },
-      detalles: [{ n: '33', t: 'sucursales completadas, **incluyendo NQN y MDZ.**' }],
+      detalles: [{ t: 'Incluyendo **Neuquén y Mendoza.**' }],
       nota: '303 auxiliares, 33 sucursales completadas, incluso Neuquén y Mendoza.' },
 
     { nombre: 'Crecer', escena: 'azul', tipo: 'acto', acto: '2', tag: 'Parte 2 de 3 · Crecer', forma: { tipo: 'fondo' },
       titulo: 'Formar __a quienes lideran.__', bajada: 'Programas para cada escalón, nuevas regiones y oficios que se aprenden en COTO.', nota: 'Parte 2: crecer (unos 4 minutos con el juego; el reloj debería ir por 8:30 al terminar). Liderazgo, NOA, Academia, Frigoríficos, Oficios y el primer juego.' },
 
-    { nombre: 'Liderazgo Sucursal', escena: 'papel', numero: '386', tag: 'Para cada escalón', programa: 'Programas de Liderazgo Sucursal',
-      frase: '**colaboradores** ((participaron de los programas.))', ley: '1 punto = 1 colaborador',
+    { nombre: 'Liderazgo Sucursal', escena: 'papel', numero: '386', programa: 'Programas de Liderazgo Sucursal',
+      frase: '**colaboradores** ((participaron de los programas.))', bajada: 'Un programa para cada etapa del desarrollo.', ley: '1 punto = 1 colaborador',
       forma: { tipo: 'columnas', grupos: [{ n: 165, etq: 'Postulantes|a Jefes' }, { n: 35, etq: 'Jefes|Nivel 2' }, { n: 58, etq: 'Jefes|Nivel 1' }, { n: 94, etq: 'Jefes|Nivel 1D', marca: 'NUEVO' }, { n: 34, etq: 'Postulantes|a Gerentes' }] },
       pasos: [
         { forma: { tipo: 'columnas', marcar: true, marca: 3, grupos: [{ n: 165, etq: 'Postulantes|a Jefes' }, { n: 35, etq: 'Jefes|Nivel 2' }, { n: 58, etq: 'Jefes|Nivel 1' }, { n: 94, etq: 'Jefes|Nivel 1D', marca: 'NUEVO' }, { n: 34, etq: 'Postulantes|a Gerentes' }] } }
@@ -80,27 +77,26 @@ window.PUNTOS = {
 
     { nombre: 'Formación Comercial NOA', escena: 'claro', layout: 'invertida', tag: 'Nuevo programa',
       titulo: 'Formación Comercial __NOA__',
-      bajada: 'Un programa nuevo para el Noroeste: **vendedores de electro** y **jefes de NOA**.',
+      bajada: 'Un programa nuevo para **Vendedores de Electro** y **Jefes de NOA**.',
       forma: { tipo: 'personas', grupos: [{ n: 47, etq: 'Vendedores|de electro' }, { n: 77, etq: 'Jefes|de NOA' }] },
       nota: 'El Nuevo Programa de Formación Comercial NOA: 47 vendedores de electro y 77 jefes de NOA.' },
 
-    { nombre: 'Academia Líderes Central', escena: 'noche', layout: 'centro', numero: '99', tag: 'Casa Central',
-      frase: '**líderes de Central** ((en la ==Academia de Liderazgo==.))',
+    { nombre: 'Academia Líderes Central', escena: 'noche', layout: 'centro', numero: '99',
+      frase: '**líderes** ((en la ==Academia de Liderazgo==.))',
       forma: { tipo: 'bloque', n: 99, estilo: 'p', entrada: 'ola' },
       nota: 'La Academia de Liderazgo para Líderes de Central: 99.' },
 
-    { nombre: 'Frigoríficos', escena: 'azul', tag: 'Otras unidades de negocio',
-      titulo: 'Liderazgo en __Frigoríficos__',
-      forma: { tipo: 'personas', grupos: [{ n: 60, etq: 'FAMABA|marzo' }, { n: 50, etq: 'Rosario|octubre' }] },
-      detalles: [{ n: '60', t: 'líderes en la primera edición, **FAMABA**, en marzo.' }, { n: '50', t: 'líderes en la segunda edición, **Rosario**, en octubre.' }],
+    { nombre: 'Frigoríficos', escena: 'azul', numero: '110', programa: 'Liderazgo en Frigoríficos',
+      frase: '**líderes** ((en dos ediciones.))', ley: '1 punto = 1 líder',
+      forma: { tipo: 'personas', grupos: [{ n: 60, etq: 'FAMABA' }, { n: 50, etq: 'Rosario' }] },
       nota: 'Coordinamos el Programa de Liderazgo en Frigoríficos: FAMABA en marzo (60) y Rosario en octubre (50).' },
 
     { nombre: 'Oficios', escena: 'papel', layout: 'invertida', tag: 'Escuelas de oficios',
       titulo: 'Oficios que __se aprenden en COTO__',
       forma: { tipo: 'personas', grupos: [{ n: 25, etq: 'Verdulería', marca: 'NUEVA', siempre: true }, { n: 46, etq: 'Carnicería' }] },
       detalles: [
-        { n: '25', t: 'egresados activos en el **lanzamiento de la Escuela de verdulería**: 3 ediciones.', marca: 'NUEVA' },
-        { n: '46', t: 'egresados en la **continuación de la Escuela de carnicería**: 3 ediciones (123 colaboradores activos).' }
+        { n: '25', t: 'nuevos egresados en el **lanzamiento de la Escuela de Verdulería**.', marca: 'NUEVA' },
+        { n: '46', t: 'egresados de la **Escuela de Carnicería** (123 colaboradores activos).' }
       ],
       nota: 'Lanzamos la escuela de verdulería (3 ediciones, 25 egresados activos) y continuamos la de carnicería (3 ediciones, 46 egresados; 123 colaboradores activos).' },
 
@@ -119,19 +115,10 @@ window.PUNTOS = {
 
     { nombre: 'Cursos', escena: 'papel', numero: '17', tag: 'E-learning', fuente: 'Informe e-learning 2026, equipo e-learning',
       frase: '**cursos e-learning** ((este año, para sucursales y Central.))',
-      forma: { tipo: 'fondo' },
-      linea: [
-        { m: 'Febrero y marzo', items: ['Cumples de Zona', 'Toma de inventario en Electro', 'Armados de frutas y verduras'] },
-        { m: 'Abril a junio', items: [{ t: 'Conociendo al cliente', marca: 'actualizado' }, 'Relevamiento de clases (NOA)', 'Cobradores de Coto Digital'] },
-        { m: 'Julio y agosto', items: ['Introducción al STS', 'Inducción en Riesgos Laborales', { t: 'Limpieza con ECONOR', marca: 'actualizado' }] },
-        { m: 'Septiembre', items: ['Seguridad alimentaria', 'Uso de sucursales 3 (NOA)'] },
-        { m: 'Octubre', items: ['PLU set a Compras (NOA)', { t: 'Prevención cardiovascular', marca: 'actualizado' }, { t: 'Seguridad de la información', marca: 'actualizado' }] },
-        { m: 'Noviembre', items: ['Prevención LA/FT/FP 2026', { t: 'Surtido sin ventas', marca: 'actualizado' }, 'Hábitos saludables'] },
-        { m: 'Diciembre · en desarrollo', items: ['Sistema de liquidación (NOA)', 'Impresión de obleas', 'Código de ética', 'Limpieza con THAMES', 'Elaboración de facturas', 'Elaboración de empanadas', 'Mantenimiento de ULMA'], en: 1, aparte: true }
-      ],
+      forma: { tipo: 'columnas', estilo: 'c', cols: 5, grupos: [{ n: 17, etq: 'Publicados' }, { n: 7, etq: 'En desarrollo', c: 'gris' }] },
       pasos: [{}],
       detalles: [{ n: '12', t: 'nuevos y **5 actualizados.**' }, { en: 1, n: '7', t: '**más** antes de fin de año.' }],
-      nota: '17 cursos e-learning para sucursales y Central: los 12 nuevos y los 5 actualizados, por nombre. Clic: los 7 que llegan en diciembre.' },
+      nota: '17 cursos e-learning para sucursales y Central: los 12 nuevos y los 5 actualizados. Clic: los 7 en desarrollo, que llegan antes de fin de año.' },
 
     { nombre: 'Así se ven los cursos', escena: 'claro', layout: 'sangre', tag: 'E-learning',
       titulo: 'Cursos que __se juegan__',
@@ -153,7 +140,7 @@ window.PUNTOS = {
         { n: '2', t: '**Más juegos:** interacciones y simuladores que antes no se podían hacer.' },
         { n: '3', t: '**Todos iguales:** el mismo diseño y la misma navegación, en la PC y en el iPad.' }
       ],
-      cierre: 'Hecho con IA, ==revisado siempre por el equipo.==',
+      cierre: 'Desarrollo de contenidos con IA, bajo criterios de uso responsable, ==revisión profesional y curaduría de contenidos== por parte del equipo de Aprendizaje.',
       nota: 'Dejamos la herramienta de afuera (Storyline) y armamos nuestra propia base: lo que se hace una vez sirve para todos los cursos. Tres ganancias: más rápido, más juegos, todos iguales.' },
 
     { nombre: 'Manuales', escena: 'papel', tag: 'Tres manuales, un mismo marco', ancha: true, fuente: 'Informe e-learning 2026, equipo e-learning',
@@ -221,8 +208,8 @@ window.PUNTOS = {
 
     { nombre: 'Un día en la sucursal', escena: 'claro', tipo: 'escenario', tag: 'Juego en vivo',
       titulo: 'Un día en __la sucursal__',
-      instrucciones: 'Cada uno juega en su celular. Cinco personas de la sucursal (distintas en cada intento) necesitan algo: **tocá el programa del Área que las ayuda** y su sector se enciende.',
-      tituloJuego: 'Encendé la sucursal', segundosPorPregunta: 20, porPartida: 5,   // 20 s por situación; 5 de las 10, al azar en cada intento (una por sector)
+      instrucciones: 'Cada uno juega en su celular. Cinco personas de la sucursal (distintas en cada intento) necesitan algo: **tocá el programa del Área que las ayuda** y su sector se activa.',
+      tituloJuego: 'Activá la sucursal', segundosPorPregunta: 20, porPartida: 5,   // 20 s por situación; 5 de las 10, al azar en cada intento (una por sector)
       color: '#006EA0',
       consigna: 'Tocá el programa del Área que ayuda a cada persona',
       personajes: {   // [mujer, hombre] por sector: el cuerpo del banco vestido por tools/armar-personaje.mjs (a aprobar por Vane)
@@ -249,16 +236,10 @@ window.PUNTOS = {
       ],
       nota: 'Paso 1: abre el juego en los celulares (5 situaciones al azar, 20 segundos cada una). Paso 2: el ranking. Sin sala en vivo, el botón «Probar el juego acá» lo juega en esta pantalla.' },
 
-    { nombre: '2026 en un vistazo', escena: 'noche', parte: false, tag: 'Así fue 2026', ancha: true,
+    { nombre: '2026 en un vistazo', escena: 'noche', parte: false, layout: 'manifiesto', tag: 'Así fue 2026',
       titulo: 'Un año de __personas que aprendieron.__',
-      forma: { tipo: 'nube', ancha: true },
-      columnas: [{ titulo: 'Llegar', c: 'azul' }, { titulo: 'Crecer', c: 'medio' }, { titulo: 'Crear', c: 'claro', texto: '#1E2D46' }],
-      mosaico: [
-        { n: '3.340', t: 'inducciones de línea' }, { n: '386', t: 'en **Liderazgo Sucursal**' }, { n: '17', t: '**cursos e-learning,** 12 nuevos' },
-        { n: '1.039', t: 'personas en el **Curso de Cajas**' }, { n: '99', t: 'líderes de Central en la **Academia**' }, { n: '16', t: '**Edu Point** con 264 contenidos' },
-        { n: '303', t: 'auxiliares, en **33 sucursales**' }, { n: '25', t: 'egresados de la **Escuela de verdulería**' }, { n: '1', t: '**Política de Formación**, el marco de todo' }
-      ],
-      nota: 'El repaso del año, sin sumar: lo más fuerte de cada parte, en sus tres columnas (Llegar, Crecer, Crear). Después, el equipo.' },
+      forma: { tipo: 'nube' },
+      nota: 'La frase del año. Los números ya se contaron en cada pantalla. Después, el equipo.' },
 
     { nombre: 'El equipo', escena: 'papel', parte: false, tag: 'Aprendizaje COTO · 2026',
       titulo: 'Detrás de cada número, una persona. __Y detrás de todo, un equipo.__',
@@ -269,7 +250,7 @@ window.PUNTOS = {
 
     { nombre: 'Gracias', escena: 'azul', parte: false, tag: 'Aprendizaje COTO · 2026', forma: { tipo: 'heroe' },
       titulo: 'Gracias. __Sigamos aprendiendo juntos.__',
-      bajada: 'Detrás de cada número, una persona: como él, y como cada uno de los que están hoy acá. **¿Preguntas?**',
+      bajada: '**¿Preguntas?**',
       cierre: 'Área de Aprendizaje · COTO',
       descarga: { en: 0, archivo: 'descargas/aprendizaje-coto-2026.pdf', texto: 'Llevate la presentación en PDF.' },
       nota: 'El cierre: los puntos son las personas que se sumaron hoy. Gracias y preguntas; el QR baja el PDF.' }

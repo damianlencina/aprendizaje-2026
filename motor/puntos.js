@@ -129,7 +129,7 @@
       if (f.aparte) {   // un grupo aparte (no se suma): una órbita afuera
         const a = f.aparte, Ro = R * 1.06;
         for (let m = 0; m < a.n; m++) { const th = -Math.PI / 2 + (m / a.n) * Math.PI * 2; dest.push({ x: cx0 + Ro * Math.cos(th), y: cy0 + Ro * Math.sin(th), r: paso * .34, a: 1, c: a.c || 'claro' }); }
-        etq.push({ x: Math.min(cx0 + Ro * .74 + 12, innerWidth - (innerHeight > innerWidth ? 110 : 190)), y: cy0 + Ro * .74 - 10, html: `<span class="en">${esc(a.num || a.n)}</span>${md(a.etq || '')}`, cls: 'izq' });
+        etq.push({ x: Math.min(cx0 + Ro * .74 + 12, innerWidth - Math.min(190, innerWidth * .4 + 8)), y: cy0 + Ro * .74 - 10, html: `<span class="en">${esc(a.num || a.n)}</span>${md(a.etq || '')}`, cls: 'izq' });
       }
       etq.forEach((e) => { if (!e.html) { e.html = `<span class="en">${esc(f.aparte.num || f.aparte.n)}</span>${md(f.aparte.etq || '')}`; e.cls = 'izq'; } });
       return { dest, etq, chorro: f.chorro };
@@ -373,7 +373,7 @@
     if (k === 0) return `<p class="bajada">${md(p.instrucciones || '')}</p>${C.sala && C.sala.publico ? '<div class="qr chico"><div class="cod" id="qr" role="img" aria-label="Código QR para jugar"></div><p>Escaneá para jugar desde tu celular.</p></div>' : ''}`;
     if (k === 1 && enVivo() && !sala.vivo) return '<p class="planb">Sin conexión con los celulares: jugamos en esta pantalla, a mano alzada.</p><button type="button" class="probar" id="probar">Jugar acá</button>';
     if (k === 1) return `<ul class="feed" id="feed"></ul><div class="vivo-juego"><div class="contador" id="jugando">0<span>jugando</span></div><div class="contador" id="terminaron">0<span>terminaron</span></div></div><button type="button" class="probar" id="probar">${enVivo() ? 'Jugar yo también, en esta pantalla' : 'Probar el juego acá'}</button>`;
-    return `<p class="frase">Quiénes encendieron la sucursal</p><ol class="ranking podio" id="ranking-suc"></ol><p class="bajada" id="sin-suc">${enVivo() ? 'Todavía no terminó nadie.' : 'Así quedó la sucursal: encendida entre todos.'}</p>`;
+    return `<p class="frase">Quiénes activaron la sucursal</p><ol class="ranking podio" id="ranking-suc"></ol><p class="bajada" id="sin-suc">${enVivo() ? 'Todavía no terminó nadie.' : 'Así quedó la sucursal: activada entre todos.'}</p>`;
   }
   let sucTodos = null, juegoLocal = null, pararRecorrido = null;
   const feedVisto = {}, feedLista = [];
@@ -449,7 +449,7 @@
       if (sucTodos && k === 1) sucTodos.pintar(sala.juegos, false);
       const fd = $('#feed', slide);
       if (fd) {
-        Object.entries(sala.juegos || {}).forEach(([id, r]) => { const ant = feedVisto[id] || {}; Object.keys((r && r.sectores) || {}).forEach((sec) => { if (!ant[sec]) feedLista.unshift(`<b>${esc((sala.nombres[id] || 'Alguien').slice(0, 24))}</b> encendió ${esc((Escenario.SECTORES[sec] || {}).nombre || sec)}`); }); feedVisto[id] = { ...((r && r.sectores) || {}) }; });
+        Object.entries(sala.juegos || {}).forEach(([id, r]) => { const ant = feedVisto[id] || {}; Object.keys((r && r.sectores) || {}).forEach((sec) => { if (!ant[sec]) feedLista.unshift(`<b>${esc((sala.nombres[id] || 'Alguien').slice(0, 24))}</b> activó ${esc((Escenario.SECTORES[sec] || {}).nombre || sec)}`); }); feedVisto[id] = { ...((r && r.sectores) || {}) }; });
         feedLista.length = Math.min(feedLista.length, 4); fd.innerHTML = feedLista.map((x) => `<li>${x}</li>`).join('');
       }
       const ol = $('#ranking-suc', slide);
@@ -550,7 +550,7 @@
     const sr = slide.getBoundingClientRect();
     (res.etq || []).forEach((e) => { const d = document.createElement('div'); d.className = 'etq' + (e.cls ? ' ' + e.cls : ''); d.innerHTML = e.html; d.style.left = e.x + 'px'; d.style.top = (e.y - sr.top) + 'px'; slide.appendChild(d); });
     if (res.heroe && C.ilustraciones && C.ilustraciones.colaborador) {
-      const r = rz(), im = document.createElement('img'); im.className = 'heroe'; im.src = C.ilustraciones.colaborador; im.alt = 'Un colaborador de COTO';
+      const r = rz(), im = document.createElement('img'); im.className = 'heroe'; im.src = C.ilustraciones.colaborador; im.alt = C.ilustraciones.alt || 'Un colaborador de COTO';
       const alto = r.height * .94; im.style.height = alto + 'px'; im.style.top = (r.top + r.height * .97 - alto - sr.top) + 'px';
       slide.appendChild(im); const centrar = () => { im.style.left = (r.left + r.width / 2 - im.offsetWidth / 2) + 'px'; }; im.onload = centrar; centrar();
     }

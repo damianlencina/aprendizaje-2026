@@ -220,7 +220,7 @@ window.Escenario = (function () {
 
   /* ── EL JUEGO ──────────────────────────────────────────────────────────────── */
   const MEDALLAS = [[10, 'Sucursal perfecta', 'Resolviste todo: conocés el Área de punta a punta.'], [7, 'Gran turno', 'La sucursal brilla: casi todo resuelto.'],
-    [4, 'Buen comienzo', 'Ya encendiste buena parte de la sucursal.'], [0, 'Mañana es otro día', 'Repasá los programas: están todos en el Área.']];
+    [4, 'Buen comienzo', 'Ya activaste buena parte de la sucursal.'], [0, 'Mañana es otro día', 'Repasá los programas: están todos en el Área.']];
   const VIDAS = 6;   // de a mitades: tres corazones
   function jugar(cont, datos, op = {}) {
     /* `porPartida`: cuántas situaciones juega cada uno, al azar en cada intento (primero una por sector, para que
@@ -273,7 +273,7 @@ window.Escenario = (function () {
     }
     /* la tarjeta de inicio, como la de los minijuegos */
     const pj0 = (datos.personajes && datos.personajes.entrada && datos.personajes.entrada[1]) || '';
-    carta.innerHTML = `<div class="mj-tarjeta"><div class="mj-tarjeta-hd"><small>${esc(datos.tag || 'Juego en vivo')}</small><h2>${esc(datos.tituloJuego || 'Encendé la sucursal')}</h2></div>
+    carta.innerHTML = `<div class="mj-tarjeta"><div class="mj-tarjeta-hd"><small>${esc(datos.tag || 'Juego en vivo')}</small><h2>${esc(datos.tituloJuego || 'Activá la sucursal')}</h2></div>
       <div class="mj-tarjeta-bd"><div class="inicio-cuerpo">${pj0 ? `<img src="${esc(pj0)}" alt="">` : ''}<p>${md(datos.instrucciones || '')}</p></div>
       <div class="pasos"><div class="paso"><i>1</i><p><b>${N}</b> personas necesitan algo.</p></div><div class="paso"><i>2</i><p>Tocá el programa que las ayuda.</p></div><div class="paso"><i>3</i><p>${porPreg ? `<b>${porPreg} s</b> por pregunta. Cada error: <b>media vida</b>.` : 'Tres seguidas: <b>+5 s</b>. Cada error: <b>media vida</b>.'}</p></div></div>
       <div class="acciones"><button type="button" class="btn" id="jg-go">Empezar</button></div></div></div>`;
@@ -342,7 +342,7 @@ window.Escenario = (function () {
       const m = MEDALLAS.find(([min]) => res.aciertos >= min * N / 10), nSec = Object.keys(res.sectores).length;
       carta.innerHTML = `<div class="mj-tarjeta"><div class="mj-tarjeta-hd${res.aciertos >= N / 2 ? '' : ' oscuro'}"><small>Tu turno terminó</small><h2>${esc(m[1])}</h2></div>
         <div class="mj-tarjeta-bd"><p>${esc(m[2])}</p>
-        <div class="cifras"><div class="cifra"><b>${res.aciertos}/${N}</b><span>aciertos</span></div><div class="cifra"><b>${nSec}/5</b><span>sectores encendidos</span></div><div class="cifra"><b>${Math.round(res.ms / 1000)}</b><span>segundos</span></div></div>
+        <div class="cifras"><div class="cifra"><b>${res.aciertos}/${N}</b><span>aciertos</span></div><div class="cifra"><b>${nSec}/5</b><span>sectores activos</span></div><div class="cifra"><b>${Math.round(res.ms / 1000)}</b><span>segundos</span></div></div>
         <p class="jg-mira">${esc(op.final || 'Mirá la pantalla grande: ahí está la sucursal de todos.')}</p>
         ${op.continuar ? `<button type="button" class="btn jg-continuar" id="jg-continuar">${esc(op.textoContinuar || 'Continuar')} <span aria-hidden="true">→</span></button>` : ''}
         <details class="jg-repaso"><summary>Los programas del Área en tu partida</summary><ul>${sit.map((s, k) => { const r = res.respuestas.find((x) => x.s === k); return `<li class="${r ? (r.bien ? 'si' : 'no') : 'nada'}"><b>${esc(s.opciones[s.correcta])}</b> ${md(s.dato || '')}</li>`; }).join('')}</ul></details></div></div>`;

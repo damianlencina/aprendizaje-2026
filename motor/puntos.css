@@ -88,7 +88,7 @@ body.esc-papel .vineta,body.esc-claro .vineta{background:radial-gradient(ellipse
 .etq{position:absolute;font-size:max(12px,min(1.6vh,.9vw));font-weight:500;color:var(--gris);line-height:1.25;text-align:center;transform:translateX(-50%);white-space:nowrap;animation:fade .6s .8s both}
 .etq .en{display:block;font-family:'Faible';font-weight:900;font-size:2.1em;line-height:1;color:var(--claro)}
 .etq.marca{color:var(--navy);background:var(--claro);font-weight:700;letter-spacing:.12em;padding:.3em .6em;font-size:max(11px,min(1.4vh,.8vw))}
-.etq.izq{transform:none;text-align:left}
+.etq.izq{transform:none;text-align:left;white-space:normal;width:max-content;max-width:min(175px,38vw)}
 /* la leyenda de colores y las capturas reales */
 .det .sw{width:.6em;height:.6em;border-radius:50%;flex:none;align-self:center}
 .det .sw.in{display:inline-block;vertical-align:.05em;margin:0 .25em 0 .1em}
