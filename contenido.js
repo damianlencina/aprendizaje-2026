@@ -6,7 +6,7 @@ window.PUNTOS = {
   duracion: 15,   // minutos: el reloj de ensayo de las notas
   musica: 'audio/musica.mp3',   // la del Informe e-learning 2026: suena con el botón de música del menú (o la tecla S)
   foto: 'img/equipo.jpg',
-  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO saludando' },
+  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO, con el uniforme y el pulgar arriba' },
   sala: {
     id: 'aprendizaje-2026',
     // el proyecto de Firebase «Aprendizaje 2026» (02/12). Estos datos no son secretos: la seguridad la ponen las
@@ -47,19 +47,19 @@ window.PUNTOS = {
 
     { nombre: 'Cajas', escena: 'claro', numero: '1.039', tag: 'Formación de línea', programa: 'Curso de Cajas',
       ley: '1 punto = 1 persona',
-      forma: { tipo: 'bloque', n: 1039, entrada: 'ola', estilo: 'd' },
+      forma: { tipo: 'bloque', n: 1039, entrada: 'ola' },
       pasos: [
-        { forma: { tipo: 'espiral', n: 1039, segmentos: [{ n: 666, c: 'medio' }, { n: 25, c: 'claro' }, { n: 236, c: 'azul' }, { n: 112, c: 'gris' }] } }
+        { forma: { tipo: 'espiral', n: 1039, segmentos: [{ n: 927, c: 'medio' }, { n: 112, c: 'claro' }] } }
       ],
       detalles: [
-        { en: 1, n: '927', t: '**presencial**' },
-        { en: 1, n: '112', t: '**virtual**', c: 'gris' }
+        { en: 1, n: '927', t: '**presencial**', c: 'medio' },
+        { en: 1, n: '112', t: '**virtual**', c: 'claro' }
       ],
       nota: '1.039 en el Curso de Cajas. Clic: 927 presencial (666 ingresos, 25 pase de sector y 236 interiores) y 112 virtual. Si preguntan: además, refuerzo del primer mes (194), refuerzo post firma (26), visitas de mejora continua (202) y Zona E (102), que no se suman.' },
 
     { nombre: 'Auxiliares', escena: 'azul', layout: 'invertida', numero: '303', tag: 'Liderazgo', programa: 'Programa de Auxiliares',
       frase: '**auxiliares** ((pasaron por el programa.))',
-      forma: { tipo: 'sucursales', n: 303, sitios: 33, etqSitios: '**33 sucursales** completadas', entrada: 'ola' },
+      forma: { tipo: 'sucursales', n: 303, sitios: 33, c: 'claro', etqPersonas: 'Auxiliares', etqSitios: '33 sucursales completadas', entrada: 'ola' },
       detalles: [{ t: 'Incluyendo **Neuquén y Mendoza.**' }],
       nota: '303 auxiliares, 33 sucursales completadas, incluso Neuquén y Mendoza.' },
 
@@ -93,7 +93,7 @@ window.PUNTOS = {
 
     { nombre: 'Frigoríficos', escena: 'azul', numero: '110', programa: 'Liderazgo en Frigoríficos',
       frase: '**líderes** ((en dos ediciones.))', ley: '1 punto = 1 líder',
-      forma: { tipo: 'personas', grupos: [{ n: 60, etq: 'FAMABA' }, { n: 50, etq: 'Rosario' }] },
+      forma: { tipo: 'personas', c: 'claro', grupos: [{ n: 60, etq: 'FAMABA' }, { n: 50, etq: 'Rosario' }] },
       nota: 'Coordinamos el Programa de Liderazgo en Frigoríficos: FAMABA en marzo (60) y Rosario en octubre (50).' },
 
     { nombre: 'Oficios', escena: 'papel', layout: 'invertida', tag: 'Escuelas de oficios',
@@ -143,9 +143,9 @@ window.PUNTOS = {
 
     { nombre: 'Cursos', escena: 'papel', numero: '17', tag: 'E-learning', fuente: 'Informe e-learning 2026, equipo e-learning',
       frase: '**cursos e-learning** ((este año, para sucursales y Central.))',
-      forma: { tipo: 'columnas', estilo: 'c', cols: 5, grupos: [{ n: 17, etq: 'Publicados' }, { n: 7, etq: 'En desarrollo', c: 'gris' }] },
+      forma: { tipo: 'columnas', estilo: 'c', cols: 5, grupos: [{ n: 17, etq: 'Publicados', segmentos: [{ n: 12, c: 'medio' }, { n: 5, c: 'claro' }] }, { n: 7, etq: 'En desarrollo', c: 'gris' }] },
       pasos: [{}],
-      detalles: [{ n: '12', t: 'nuevos y **5 actualizados.**' }, { en: 1, n: '7', t: '**más** antes de fin de año.' }],
+      detalles: [{ n: '12', t: '**nuevos**', c: 'medio' }, { n: '5', t: '**actualizados**', c: 'claro' }, { en: 1, n: '7', t: '**en desarrollo**, antes de fin de año.', c: 'gris' }],
       nota: '17 cursos e-learning para sucursales y Central: los 12 nuevos y los 5 actualizados. Clic: los 7 en desarrollo, que llegan antes de fin de año.' },
 
     { nombre: 'Edu Point', escena: 'claro', numero: '16', tag: 'Edu Point', fuente: 'Informe e-learning 2026, equipo e-learning',
@@ -225,7 +225,7 @@ window.PUNTOS = {
         salon: ['img/banco/repositora.svg', 'img/banco/jefe.svg']
       },
       espejar: false,   // de frente, con el logo de COTO: no se dan vuelta
-      gondola: 'img/banco/gondola.webp', gondolaFrio: 'img/banco/gondola-frio.svg',
+      logo: 'img/banco/logo-coto.svg', gondola: 'img/banco/gondola.webp', gondolaFrio: 'img/banco/gondola-frio.svg',
       corazones: { lleno: 'img/banco/corazon-lleno.webp', vacio: 'img/banco/corazon-vacio.webp' },
       situaciones: [
         { sector: 'entrada', quien: 'f', texto: 'Hoy es mi primer día en COTO.', opciones: ['Inducción de línea', 'Academia de Liderazgo', 'Escuela de verdulería'], correcta: 0, dato: 'Este año hubo **3.340 inducciones de línea**.' },

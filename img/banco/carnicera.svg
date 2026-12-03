@@ -6,7 +6,7 @@
       }
 
       .carnicera-cls-2 {
-        fill: #d59d7b;
+        fill: #a36945;
       }
 
       .carnicera-cls-3 {
@@ -39,7 +39,7 @@
       }
 
       .carnicera-cls-12 {
-        fill: #2b4166;
+        fill: #eceae4;
       }
 
       .carnicera-cls-13 {
@@ -63,15 +63,15 @@
       }
 
       .carnicera-cls-14 {
-        fill: #6b3a1f;
+        fill: #1d1d1f;
       }
 
       .carnicera-cls-15 {
-        fill: #f2b28c;
+        fill: #b9774e;
       }
 
       .carnicera-cls-16 {
-        fill: #e4251e;
+        fill: #ffffff;
       }
 
       .carnicera-cls-17 {
@@ -84,7 +84,7 @@
     <clipPath id="carnicera-clippath-1">
       <rect class="carnicera-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Carnicera de COTO</title><path class="ap-pelo-atras" d="M62,40 C54,-4 180,-6 170,40 L178,190 Q116,210 54,190 Z" fill="#6b3a1f"/>
+  </defs><title>Carnicera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M52,110 C42,-16 190,-18 180,102 Q116,82 52,110 Z" fill="#1d1d1f"/>
   
   <g id="carnicera-Capa_11" data-name="Capa 11">
     <path class="carnicera-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -143,12 +143,8 @@
       </g>
     </g>
   </g>
-<g class="ap-pelo">
-        <path d="M74,34 C56,70 48,150 46,220 C62,212 74,180 76,102 C78,90 80,60 84,40 Z" fill="#6b3a1f"/>
-        <path d="M160,34 C176,70 184,150 188,220 C172,212 160,180 158,102 C156,90 154,60 150,40 Z" fill="#6b3a1f"/>
-      </g><g class="ap-pestanas" stroke="#161518" stroke-width="1.6" stroke-linecap="round" fill="none">
-      <path d="M83,71 l-5,-4 M85,69 l-3,-5"/><path d="M128,71 l5,-4 M126,69 l3,-5"/>
-      </g><path d="M103,100 q10,7 18,-4 q-8,9 -18,4 Z" fill="#c9473f"/><g class="ap-delantal">
+<g class="ap-trenza"><ellipse cx="70" cy="122" rx="12" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="81" cy="142.66666666666666" rx="11.4" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="76" cy="163.33333333333334" rx="10.8" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="87" cy="184" rx="10.2" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="82" cy="204.66666666666669" rx="9.6" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="93" cy="225.33333333333334" rx="9" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><rect x="83" y="232" width="18" height="9" rx="4" fill="#1d1d1f"/><path d="M84,240 Q92,272 98,240 Z" fill="#1d1d1f"/></g>
+      <path class="ap-flequillo" d="M54,74 C48,-8 182,-14 178,66 C168,44 120,42 110,40 C94,50 70,54 54,74 Z" fill="#1d1d1f"/><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g><g class="ap-delantal">
       <path d="M102,154 L91,192" stroke="#d2d2cf" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M136,152 L151,192" stroke="#d2d2cf" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M87,190 L155,190 L161,300 L81,300 Z" fill="#f4f4f1"/><path d="M75,296 L167,296 L177,480 Q121,490 65,480 Z" fill="#f4f4f1"/>
@@ -156,9 +152,8 @@
       <path d="M103,238 h36 v26 q-18,6 -36,0 Z" fill="#d2d2cf" opacity=".55"/>
       <path d="M125,302 l10,26 M129,302 l-4,30" stroke="#d2d2cf" stroke-width="3" stroke-linecap="round"/>
       <path d="M167,306 L173,476" stroke="#d2d2cf" stroke-width="1.4" opacity=".7"/>
-    </g><g class="ap-gorro">
-      <path d="M64,50 C50,4 64,-30 106,-24 C126,-34 180,-26 174,8 C180,22 174,42 168,50 Z" fill="#ffffff" stroke="#d1d1d1" stroke-width="1.6"/>
-      <path d="M92,-14 C98,0 96,16 90,38" stroke="#e6e6e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M134,-16 C140,0 138,16 132,38" stroke="#e6e6e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M61,40 Q116,32 171,40 L170,54 Q116,46 62,54 Z" fill="#e6e6e6"/>
-    </g></svg>
+    </g><g class="ap-cofia">
+      <path d="M166,52 L192,82 L176,88 Z" fill="#dbdbdb"/>
+      <path d="M56,58 C48,-30 186,-34 176,54 Q116,38 56,58 Z" fill="#ffffff" stroke="#dbdbdb" stroke-width="1.6"/>
+      <path d="M86,-10 Q116,6 150,-12" stroke="#dbdbdb" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g></g></svg>

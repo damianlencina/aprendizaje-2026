@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg role="img" aria-label="Jefa de sucursal" id="jefa-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 238.28 655.13"><defs>
+<svg role="img" aria-label="Jefa de sucursal" id="jefa-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -34 238.28 689.13"><defs>
     <style>
       .jefa-cls-1 {
         fill: #0d0f0e;
       }
 
       .jefa-cls-2 {
-        fill: #d59d7b;
+        fill: #bf885f;
       }
 
       .jefa-cls-3 {
@@ -39,7 +39,7 @@
       }
 
       .jefa-cls-12 {
-        fill: #2f3440;
+        fill: #1d1d1f;
       }
 
       .jefa-cls-13 {
@@ -67,11 +67,11 @@
       }
 
       .jefa-cls-15 {
-        fill: #f2b28c;
+        fill: #d99a6c;
       }
 
       .jefa-cls-16 {
-        fill: #3d6fa8;
+        fill: #ffffff;
       }
 
       .jefa-cls-17 {
@@ -84,7 +84,7 @@
     <clipPath id="jefa-clippath-1">
       <rect class="jefa-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Jefa de sucursal</title><path class="ap-pelo-atras" d="M62,40 C54,-4 180,-6 170,40 L178,190 Q116,210 54,190 Z" fill="#4a2c1c"/>
+  </defs><title>Jefa de sucursal</title><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M52,110 C42,-16 190,-18 180,102 Q116,82 52,110 Z" fill="#4a2c1c"/>
   
   <g id="jefa-Capa_11" data-name="Capa 11">
     <path class="jefa-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -143,14 +143,10 @@
       </g>
     </g>
   </g>
-<g class="ap-pelo">
-        <path d="M74,34 C56,70 48,150 46,220 C62,212 74,180 76,102 C78,90 80,60 84,40 Z" fill="#4a2c1c"/>
-        <path d="M160,34 C176,70 184,150 188,220 C172,212 160,180 158,102 C156,90 154,60 150,40 Z" fill="#4a2c1c"/>
-      </g><g class="ap-pestanas" stroke="#161518" stroke-width="1.6" stroke-linecap="round" fill="none">
-      <path d="M83,71 l-5,-4 M85,69 l-3,-5"/><path d="M128,71 l5,-4 M126,69 l3,-5"/>
-      </g><path d="M103,100 q10,7 18,-4 q-8,9 -18,4 Z" fill="#c9473f"/><g class="ap-cuello" fill="#ffffff"><path d="M86,148 L104,156 L112,180 Z"/><path d="M152,146 L134,156 L126,180 Z"/></g><g class="ap-credencial">
+<g class="ap-trenza"><ellipse cx="70" cy="122" rx="12" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><ellipse cx="81" cy="142.66666666666666" rx="11.4" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><ellipse cx="76" cy="163.33333333333334" rx="10.8" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><ellipse cx="87" cy="184" rx="10.2" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><ellipse cx="82" cy="204.66666666666669" rx="9.6" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><ellipse cx="93" cy="225.33333333333334" rx="9" ry="14.88" fill="#4a2c1c" stroke="#3b2316" stroke-width="1.4"/><rect x="83" y="232" width="18" height="9" rx="4" fill="#1d1d1f"/><path d="M84,240 Q92,272 98,240 Z" fill="#4a2c1c"/></g>
+      <path class="ap-flequillo" d="M54,74 C48,-8 182,-14 178,66 C168,44 120,42 110,40 C94,50 70,54 54,74 Z" fill="#4a2c1c"/><path class="ap-vincha" d="M62,46 Q116,-22 170,40" stroke="#a8cf38" stroke-width="7" fill="none" stroke-linecap="round"/><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g><g class="ap-cuello" fill="#e3e6ea"><path d="M86,148 L104,156 L112,180 Z"/><path d="M152,146 L134,156 L126,180 Z"/></g><g class="ap-credencial">
       <path d="M102,156 L113,238" stroke="#006ea0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <path d="M136,154 L117,238" stroke="#006ea0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <rect x="99" y="238" width="32" height="40" rx="4" fill="#fff"/><rect x="99" y="238" width="32" height="11" rx="4" fill="#006ea0"/>
       <circle cx="115" cy="260" r="5" fill="#cfd8e3"/><rect x="106" y="268" width="18" height="3" rx="1.5" fill="#cfd8e3"/>
-    </g></svg>
+    </g></g></svg>

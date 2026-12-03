@@ -68,14 +68,14 @@
     const k = col + (estilo || '') + rad + (ESC.claro ? 'c' : ''); if (SPR[k]) return SPR[k];
     const c = document.createElement('canvas'), z = Math.max(4, Math.ceil(rad * (estilo === 'p' ? 3.8 : estilo ? 4.4 : 5.4))); c.width = c.height = z; const g = c.getContext('2d');
     const gr = g.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2), rgb = col.match(/\w\w/g).map((h) => parseInt(h, 16)).join(',');
-    if (estilo !== 'o') { gr.addColorStop(0, `rgba(${rgb},${ESC.claro ? .1 : .22})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, z, z); }
+    if (!['o', 'p', 'c'].includes(estilo)) { gr.addColorStop(0, `rgba(${rgb},${ESC.claro ? .1 : .22})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, z, z); }
     g.fillStyle = col; g.strokeStyle = col;
     if (estilo === 'p') {
       g.beginPath(); g.arc(z / 2, z * .33, z * .13, 0, 7); g.fill();
       g.beginPath(); g.moveTo(z * .28, z * .78); g.quadraticCurveTo(z * .28, z * .5, z / 2, z * .5); g.quadraticCurveTo(z * .72, z * .5, z * .72, z * .78); g.closePath(); g.fill();
     } else if (estilo === 'c') { const l = z * .44; g.beginPath(); g.roundRect ? g.roundRect(z / 2 - l / 2, z / 2 - l / 2, l, l, l * .18) : g.rect(z / 2 - l / 2, z / 2 - l / 2, l, l); g.fill(); }
     else if (estilo === 'a') { g.lineWidth = Math.max(1, z * .07); g.beginPath(); g.arc(z / 2, z / 2, z * .2, 0, 7); g.stroke(); }
-    else if (estilo === 'o') { g.beginPath(); g.arc(z / 2, z / 2, z * .227, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.arc(z * .44, z * .42, z * .09, 0, 7); g.fill(); }   // el punto lleno, sin brillo (la cortina)
+    else if (estilo === 'o') { g.beginPath(); g.arc(z / 2, z / 2, z * .227, 0, 7); g.fill(); }   // el punto lleno, plano (la cortina; sin el brillo, 03/12)
     else if (estilo === 'd') { const l = z * .26; g.beginPath(); g.moveTo(z / 2, z / 2 - l); g.lineTo(z / 2 + l, z / 2); g.lineTo(z / 2, z / 2 + l); g.lineTo(z / 2 - l, z / 2); g.closePath(); g.fill(); }
     else { g.beginPath(); g.arc(z / 2, z / 2, z * .18, 0, 7); g.fill(); }
     return (SPR[k] = c);
@@ -129,7 +129,8 @@
       if (f.aparte) {   // un grupo aparte (no se suma): una órbita afuera
         const a = f.aparte, Ro = R * 1.06;
         for (let m = 0; m < a.n; m++) { const th = -Math.PI / 2 + (m / a.n) * Math.PI * 2; dest.push({ x: cx0 + Ro * Math.cos(th), y: cy0 + Ro * Math.sin(th), r: paso * .34, a: 1, c: a.c || 'claro' }); }
-        etq.push({ x: Math.min(cx0 + Ro * .74 + 12, innerWidth - Math.min(190, innerWidth * .4 + 8)), y: cy0 + Ro * .74 - 10, html: `<span class="en">${esc(a.num || a.n)}</span>${md(a.etq || '')}`, cls: 'izq' });
+        /* arriba a la derecha del círculo (03/12, Vane: abajo lo tapaban los botones) */
+        etq.push({ x: Math.min(cx0 + Ro * .74 + 12, innerWidth - Math.min(190, innerWidth * .4 + 8)), y: innerHeight > innerWidth ? cy0 + Ro * .74 - 10 : Math.max(150, cy0 - Ro * .74 - 58), /* en el celular parado, abajo (ahí no hay botones); si no, arriba, debajo del QR de «Sumate» */ html: `<span class="en">${esc(a.num || a.n)}</span>${md(a.etq || '')}`, cls: 'izq chip' });
       }
       etq.forEach((e) => { if (!e.html) { e.html = `<span class="en">${esc(f.aparte.num || f.aparte.n)}</span>${md(f.aparte.etq || '')}`; e.cls = 'izq'; } });
       return { dest, etq, chorro: f.chorro };
@@ -149,22 +150,27 @@
       if (persona) { while (paso < 22 && cols < 12) { cols++; paso = Math.min((ancho * .8) / cols, (r.height * .66) / Math.ceil(mx / cols)); } }
       const base = r.top + r.height * .8, dest = [], etq = [];
       gr.forEach((g, j) => {
-        const cxj = r.left + ancho * (j + .5), x0 = cxj - (cols - 1) * paso / 2, c = g.c || (f.marca === j && f.marcar ? 'claro' : 'medio');
-        for (let m = 0; m < g.n; m++) dest.push({ x: x0 + (m % cols) * paso, y: base - Math.floor(m / cols) * paso, r: paso * (persona ? .37 : .34), a: 1, c, s: persona ? 'p' : (f.estilo || 0) });
+        const cxj = r.left + ancho * (j + .5), x0 = cxj - (cols - 1) * paso / 2, c = g.c || f.c || (f.marca === j && f.marcar ? 'claro' : 'medio');
+        /* `segmentos` (03/12): partes de un grupo con su color, de abajo hacia arriba (los 17 cursos: 12 nuevos y 5 actualizados) */
+        const cDe = (m) => { if (!g.segmentos) return c; let a = 0; for (const sg of g.segmentos) { a += sg.n; if (m < a) return sg.c || c; } return c; };
+        for (let m = 0; m < g.n; m++) dest.push({ x: x0 + (m % cols) * paso, y: base - Math.floor(m / cols) * paso, r: paso * (persona ? .37 : .34), a: 1, c: cDe(m), s: persona ? 'p' : (f.estilo || 0) });
         const tope = base - Math.ceil(g.n / cols) * paso;
-        etq.push({ x: cxj, y: tope - paso * .2 - 44, html: `<span class="en">${esc(g.num || g.n)}</span>` });
+        etq.push({ x: cxj, y: tope - paso * .5 - 52, html: `<span class="en">${esc(g.num || g.n)}</span>` });
         etq.push({ x: cxj, y: base + paso * .7, html: md(g.etq || '').replace(/\|/g, '<br>') });
-        if (g.marca && (f.marcar || g.siempre)) etq.push({ x: cxj, y: tope - paso * .2 - 82, html: esc(g.marca), cls: 'marca' });
+        if (g.marca && (f.marcar || g.siempre)) etq.push({ x: cxj, y: tope - paso * .5 - 90, html: esc(g.marca), cls: 'marca' });
       });
       return { dest, etq };
     },
     personas(f, r) { return FORMAS.columnas(f, r, true); },
     sucursales(f, r) {
-      const arriba = { left: r.left, top: r.top, width: r.width, height: r.height * .68 }, g = grilla(f.n, arriba), dest = [];
+      /* 03/12 (Vane): el subtítulo de cada grupo, chico y arriba (`etqPersonas`, `etqSitios`) */
+      const arriba = { left: r.left, top: r.top + r.height * .07, width: r.width, height: r.height * .6 }, g = grilla(f.n, arriba), dest = [];
       g.pos.forEach(([x, y]) => dest.push({ x, y, r: g.paso * .37, a: 1, c: f.c || 'medio', s: f.estilo || 'p' }));
-      const abajo = { left: r.left, top: r.top + r.height * .76, width: r.width, height: r.height * .2 }, g2 = grilla(f.sitios, abajo, Math.min(f.sitios, 17));
+      const abajo = { left: r.left, top: r.top + r.height * .8, width: r.width, height: r.height * .2 }, g2 = grilla(f.sitios, abajo, Math.min(f.sitios, 17));
       g2.pos.forEach(([x, y]) => dest.push({ x, y, r: g2.paso * .36, a: 1, c: 'claro', s: 'c' }));
-      return { dest, etq: [{ x: r.left + r.width / 2, y: r.top + r.height * .97, html: md(f.etqSitios || '') }] };
+      const etq = [{ x: r.left + r.width / 2, y: r.top + r.height * .72, html: md(f.etqSitios || ''), cls: 'sub' }];
+      if (f.etqPersonas) etq.push({ x: r.left + r.width / 2, y: r.top - r.height * .01, html: md(f.etqPersonas), cls: 'sub' });
+      return { dest, etq };
     },
     figura(f, r) {
       const g = figura(f.d, f.n || 900, r);
@@ -263,12 +269,14 @@
     if (!el) return;
     const txt = el.textContent.trim();
     if (inm || document.body.classList.contains('captura')) return;
+    /* el alto del texto, fijo mientras giran los dígitos: si no, al terminar el bloque se reacomodaba (el saltito, 03/12) */
+    const alto = el.getBoundingClientRect().height; if (alto) el.style.height = alto + 'px';
     el.classList.add('odo'); el.setAttribute('aria-label', txt);
     let n = 0;
     el.innerHTML = [...txt].map((ch) => (/\d/.test(ch) ? `<span class="c" aria-hidden="true"><span class="t" style="transition-delay:${(n++) * 90}ms">${'01234567890123456789'.split('').map((d) => `<span>${d}</span>`).join('')}</span></span>` : `<span aria-hidden="true">${ch}</span>`)).join('');
     const cols = [...el.querySelectorAll('.t')], dig = [...txt].filter((c) => /\d/.test(c));
     requestAnimationFrame(() => requestAnimationFrame(() => cols.forEach((c, k) => { c.style.transform = `translateY(-${10 + +dig[k]}em)`; })));
-    setTimeout(() => { if (el.isConnected) { el.classList.remove('odo'); el.removeAttribute('aria-label'); el.textContent = txt; } }, 1900 + n * 90);
+    setTimeout(() => { if (el.isConnected) { el.classList.remove('odo'); el.removeAttribute('aria-label'); el.textContent = txt; el.style.height = ''; } }, 1900 + n * 90);
   }
   function pal(el, inm) {
     if (!el || inm) return;
@@ -300,7 +308,7 @@
     if (p.titulo) h += `<h1 class="titulo">${md(p.titulo)}</h1>`;
     if (p.frase) h += `<p class="frase">${md(p.frase)}</p>`;
     if (p.bajada) h += `<p class="bajada">${md(p.bajada)}</p>`;
-    if (p.detalles) h += '<div class="detalles">' + p.detalles.map((d, j) => `<p class="det" data-en="${d.en || 0}" style="--j:${j}">${d.c ? `<i class="sw" style="background:${colorDe(d.c)}"></i>` : ''}${d.n ? `<span class="dn">${esc(d.n)}</span>` : ''}<span>${md(d.t)}${d.marca ? ` <span class="marca">${esc(d.marca)}</span>` : ''}</span></p>`).join('') + '</div>';
+    if (p.detalles) h += '<div class="detalles">' + p.detalles.map((d, j) => `<p class="det" data-en="${d.en || 0}" style="--j:${j}">${d.c ? `<i class="sw" style="background:${colorDe(d.c)}"></i>` : ''}${d.n ? `<span class="dn"${d.c ? ` style="color:${colorDe(d.c)}"` : ''}>${esc(d.n)}</span>` : ''}<span>${md(d.t)}${d.marca ? ` <span class="marca">${esc(d.marca)}</span>` : ''}</span></p>`).join('') + '</div>';
     /* `columnas: [{ titulo, c, texto }]` (02/12): el mosaico en columnas con encabezado, cada una con su color (las
        tarjetas van por filas: la 1.ª de cada columna, después la 2.ª…) */
     if (p.mosaico) {
@@ -309,7 +317,9 @@
         + cols.map((c, j) => `<p class="mos-cab" style="--tf:${colorDe(c.c || 'azul')};--tt:${c.texto || '#FFFFFF'};animation-delay:${j * 90}ms"><i>${j + 1}</i>${esc(c.titulo)}</p>`).join('')
         + p.mosaico.map((d, j) => { const c = nc ? cols[j % nc] : null; return `<div class="tile" data-en="${d.en || 0}" style="animation-delay:${(nc ? 200 + (j % nc) * 120 + Math.floor(j / nc) * 70 : (j % 6) * 90)}ms${c ? `;--tf:${colorDe(c.c || 'azul')};--tt:${c.texto || '#FFFFFF'}` : ''}">${d.n ? `<span class="tn">${esc(d.n)}</span>` : ''}<span class="tt">${md(d.t)}</span></div>`; }).join('') + '</div>';
     }
-    if (p.ley) h += `<p class="ley"><i></i>${esc(p.ley)}</p>`;
+    /* la referencia, con la misma figura que la forma (03/12, Vane: si hay personitas, una personita) */
+    if (p.ley) { const fs = [p.forma, ...(p.pasos || []).map((x) => x.forma)].filter(Boolean), pers = fs.some((f) => f.tipo === 'personas' || (f.tipo === 'sucursales' && !f.estilo) || f.estilo === 'p');
+      h += `<p class="ley${pers ? ' ley-p' : ''}"><i></i>${esc(p.ley)}</p>`; }
     if (p.flujo) h += '<div class="flujo">' + p.flujo.map((f, j) => `<div class="fl" data-en="${f.en || 0}"><span class="fl-de">${md(f.de)}</span><i class="fl-flecha" aria-hidden="true"></i><span class="fl-a">${md(f.a)}</span></div>`).join('') + '</div>';
     if (p.cierre) h += `<p class="cierre-firma">${md(p.cierre)}</p>`;
     /* en el celular, un botón para bajar el PDF (no pueden escanear el QR de la pantalla con su propio celular) */
@@ -812,6 +822,9 @@
     if (Date.now() - porDedo < 500 || (e.pointerType === 'touch' && Math.abs(dx) > 45)) return;   // ese gesto ya lo tomó el dedo
     if (!negro.hidden) { negro.hidden = true; return; }
     if (PUBLICO && sala.vivo) return;   // en el celular, con sala, se sigue a la pantalla grande
+    /* clicAvanza: false (la copia para revisar en claude.ai, 03/12): al comentar se hace clic, y el clic no tiene que
+       pasar de pantalla. Se pasa con las flechas, el teclado o el menú; el dedo en el celular sigue deslizando. */
+    if (C.clicAvanza === false) return;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) adelante(); else atras(); }
     else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { if (e.clientX < innerWidth * .2) atras(); else adelante(); }
   });

@@ -591,11 +591,11 @@ body.captura #menu,body.grabando #menu,body.juego-vivo #menu,body.captura #indic
 body.esc-noche{--marca:rgba(75,138,175,.5)}
 body.esc-azul{--marca:rgba(30,45,70,.5)}
 .programa{font-family:'Faible';font-weight:900;font-size:min(7vh,3.8vw);line-height:1.08;letter-spacing:-.01em;color:var(--claro);max-width:15em;text-wrap:balance}
-.programa span,mark{background:linear-gradient(transparent 56%,var(--marca) 56%,var(--marca) 94%,transparent 94%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;margin:0 -.1em;color:inherit}
+.programa span,mark{background:radial-gradient(circle closest-side,var(--marca) 96%,transparent 100%) 0 88%/.44em .44em no-repeat,radial-gradient(circle closest-side,var(--marca) 96%,transparent 100%) 100% 88%/.44em .44em no-repeat,linear-gradient(var(--marca),var(--marca)) 50% 88%/calc(100% - .44em) .44em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;margin:0 -.1em;color:inherit}
 mark{font-weight:700}
 .entra .programa{animation:salta .7s var(--rebota) .1s both}
 .entra .programa span,.entra mark{animation:resalta .9s var(--entra) .55s both}
-@keyframes resalta{from{background-size:0% 100%}}
+@keyframes resalta{from{background-size:0 .44em,0 .44em,0 .44em}}
 body.esc-papel .numero,body.esc-claro .numero{text-shadow:0 1.6vh 3.4vh rgba(0,70,110,.16)}
 body.esc-noche .numero,body.esc-azul .numero{text-shadow:0 0 5vh rgba(120,180,220,.35)}
 .det .dn{color:var(--medio)}
@@ -808,3 +808,36 @@ body.sin-permiso #banda .vivo::after{content:'Sin permiso de presentadora · tec
 .btn-pdf{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;margin-top:1vh;padding:12px 20px;border-radius:99px;background:#FFFFFF;color:#006EA0;font:700 max(15px,min(2.4vh,1.3vw)) 'Roboto';text-decoration:none;box-shadow:0 5px 0 rgba(30,45,70,.25);pointer-events:auto}
 .btn-pdf svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .btn-pdf:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(30,45,70,.25)}
+
+/* ── 03/12, comentarios de Vane (diseño) ─────────────────────────────────────────────────────────────────────────
+   Sobre fondo oscuro, la letra blanca (no gris). Los contenedores, redondeados; las etiquetas (NUEVA, NUEVO), del todo.
+   La línea que resalta el título, con las puntas redondas (arriba, en .programa span). */
+body.esc-noche #escenario,body.esc-azul #escenario{--gris:#FFFFFF}
+body.esc-noche .frase span,body.esc-azul .frase span{color:#FFFFFF}
+.tag{border-radius:.6em}
+.det .marca,.etq.marca{border-radius:999px;padding-left:.75em;padding-right:.75em}
+/* Los recuadros (sistema, manuales, y además, el repaso): redondeados y con el texto centrado en vertical */
+.tile{border-radius:max(10px,.9vw);align-items:center}
+.ep-sec{justify-content:center}
+/* el número de un detalle, pegado y centrado con su texto (Cursos, Oficios) */
+.det{align-items:center;gap:.4em}
+.det .dn{min-width:0}
+.detalles .det .dn{min-width:var(--dn-ancho,0)}
+/* la bajada, sin una palabra sola en la última línea */
+.bajada,.frase,.det>span{text-wrap:pretty}
+.bajada{max-width:26em}
+/* la referencia con una personita, si la forma es de personas */
+.ley.ley-p i{width:.8em;height:.95em;border-radius:0;background:var(--medio);-webkit-mask:radial-gradient(circle at 50% 26%,#000 23%,transparent 24%),radial-gradient(ellipse 50% 46% at 50% 100%,#000 98%,transparent 100%);mask:radial-gradient(circle at 50% 26%,#000 23%,transparent 24%),radial-gradient(ellipse 50% 46% at 50% 100%,#000 98%,transparent 100%)}
+/* los subtítulos de un grupo de puntos (Auxiliares): chicos, en mayúsculas, arriba del grupo */
+.etq.sub{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:max(11px,min(1.4vh,.8vw));color:var(--claro)}
+.etq.sub b{font-weight:700}
+/* las respuestas de los juegos: el mismo redondeado sean de una línea o de dos (con 99px, las largas quedaban óvalos) */
+.op,.opciones .op,.jg-ops .op{border-radius:18px}
+/* mientras giran, los dígitos se centran en el alto del número (el alto lo fija el motor) */
+.numero.odo{align-items:center;overflow:hidden}
+/* el halo va encima del lienzo: en las pantallas claras, su luz blanca lavaba los puntos de arriba («parece que están
+   desapareciendo», 03/12). Ahí multiplica: no aclara lo que tiene debajo. */
+body.esc-papel #halo,body.esc-claro #halo{mix-blend-mode:multiply}
+/* la etiqueta de un grupo aparte, sobre una pastilla: se lee aunque caiga encima de los puntos */
+.etq.chip{background:rgba(255,255,255,.94);padding:.45em .8em .5em;border-radius:14px;box-shadow:0 .6vh 2vh rgba(30,45,70,.14)}
+body.esc-noche .etq.chip,body.esc-azul .etq.chip{background:rgba(30,45,70,.92)}

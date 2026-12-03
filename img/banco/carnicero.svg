@@ -6,7 +6,7 @@
       }
 
       .carnicero-cls-2 {
-        fill: #ee9b73;
+        fill: #d59d7b;
       }
 
       .carnicero-cls-3 {
@@ -39,7 +39,7 @@
       }
 
       .carnicero-cls-12 {
-        fill: #2b4166;
+        fill: #eceae4;
       }
 
       .carnicero-cls-13 {
@@ -67,11 +67,11 @@
       }
 
       .carnicero-cls-15 {
-        fill: #ffc19d;
+        fill: #f2b28c;
       }
 
       .carnicero-cls-16 {
-        fill: #e4251e;
+        fill: #ffffff;
       }
 
       .carnicero-cls-17 {
@@ -151,9 +151,8 @@
       <path d="M103,238 h36 v26 q-18,6 -36,0 Z" fill="#d2d2cf" opacity=".55"/>
       <path d="M125,302 l10,26 M129,302 l-4,30" stroke="#d2d2cf" stroke-width="3" stroke-linecap="round"/>
       <path d="M167,306 L173,476" stroke="#d2d2cf" stroke-width="1.4" opacity=".7"/>
-    </g><g class="ap-gorro">
-      <path d="M64,50 C50,4 64,-30 106,-24 C126,-34 180,-26 174,8 C180,22 174,42 168,50 Z" fill="#ffffff" stroke="#d1d1d1" stroke-width="1.6"/>
-      <path d="M92,-14 C98,0 96,16 90,38" stroke="#e6e6e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M134,-16 C140,0 138,16 132,38" stroke="#e6e6e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M61,40 Q116,32 171,40 L170,54 Q116,46 62,54 Z" fill="#e6e6e6"/>
+    </g><g class="ap-cofia">
+      <path d="M166,52 L192,82 L176,88 Z" fill="#dbdbdb"/>
+      <path d="M56,58 C48,-30 186,-34 176,54 Q116,38 56,58 Z" fill="#ffffff" stroke="#dbdbdb" stroke-width="1.6"/>
+      <path d="M86,-10 Q116,6 150,-12" stroke="#dbdbdb" stroke-width="2" fill="none" stroke-linecap="round"/>
     </g></svg>

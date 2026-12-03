@@ -6,7 +6,7 @@
       }
 
       .verdulero-cls-2 {
-        fill: #bf885f;
+        fill: #e0aa8a;
       }
 
       .verdulero-cls-3 {
@@ -67,7 +67,7 @@
       }
 
       .verdulero-cls-15 {
-        fill: #d99a6c;
+        fill: #ffc19d;
       }
 
       .verdulero-cls-16 {
@@ -143,12 +143,4 @@
       </g>
     </g>
   </g>
-<g class="ap-delantal">
-      <path d="M102,154 L91,192" stroke="#437b32" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M136,152 L151,192" stroke="#437b32" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M87,190 L155,190 L161,300 L81,300 Z" fill="#4e8f3a"/><path d="M75,296 L167,296 L177,480 Q121,490 65,480 Z" fill="#4e8f3a"/>
-      <path d="M75,296 L167,296" stroke="#437b32" stroke-width="5"/>
-      <path d="M103,238 h36 v26 q-18,6 -36,0 Z" fill="#437b32" opacity=".55"/>
-      <path d="M125,302 l10,26 M129,302 l-4,30" stroke="#437b32" stroke-width="3" stroke-linecap="round"/>
-      <path d="M167,306 L173,476" stroke="#437b32" stroke-width="1.4" opacity=".7"/>
-    </g></svg>
+</svg>

@@ -47,8 +47,10 @@ window.Escenario = (function () {
     el('rect', { x: 0, y: PISO, width: 1600, height: 120, fill: T.lav }, svg);
     el('path', { d: `M0 ${PISO}H1600`, stroke: T.cla, 'stroke-width': 4 }, svg);
     /* el cartel de la sucursal */
-    el('rect', { x: 690, y: 34, width: 220, height: 60, rx: 30, fill: '#E4251E' }, svg);
-    tx(svg, 800, 76, 'COTO', { 'text-anchor': 'middle', 'font-family': 'Faible,Roboto,sans-serif', 'font-weight': 900, 'font-size': 40, fill: '#FFFFFF', 'letter-spacing': 2 });
+    /* con `logo` (el vector de la marca, 03/12: Vane pidió la marca de COTO de verdad, no escrita con una letra) */
+    if (datos && datos.logo) el('image', { href: datos.logo, x: 680, y: 30, width: 240, height: 70, preserveAspectRatio: 'xMidYMid meet' }, svg);
+    else { el('rect', { x: 690, y: 34, width: 220, height: 60, rx: 30, fill: '#E4251E' }, svg);
+      tx(svg, 800, 76, 'COTO', { 'text-anchor': 'middle', 'font-family': 'Faible,Roboto,sans-serif', 'font-weight': 900, 'font-size': 40, fill: '#FFFFFF', 'letter-spacing': 2 }); }
     const g = {}, gente = {};
     Object.entries(SECTORES).forEach(([id, s]) => {
       const gr = el('g', { class: 'sec', 'data-sec': id }, svg); g[id] = gr;

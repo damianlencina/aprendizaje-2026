@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg role="img" aria-label="Verdulera de COTO" id="verdulera-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 238.28 655.13"><defs>
+<svg role="img" aria-label="Verdulera de COTO" id="verdulera-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -34 238.28 689.13"><defs>
     <style>
       .verdulera-cls-1 {
         fill: #0d0f0e;
@@ -63,7 +63,7 @@
       }
 
       .verdulera-cls-14 {
-        fill: #1d1d1f;
+        fill: #a8642c;
       }
 
       .verdulera-cls-15 {
@@ -84,7 +84,7 @@
     <clipPath id="verdulera-clippath-1">
       <rect class="verdulera-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Verdulera de COTO</title><path class="ap-pelo-atras" d="M62,40 C54,-4 180,-6 170,40 L178,190 Q116,210 54,190 Z" fill="#1d1d1f"/>
+  </defs><title>Verdulera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M52,110 C42,-16 190,-18 180,102 Q116,82 52,110 Z" fill="#a8642c"/>
   
   <g id="verdulera-Capa_11" data-name="Capa 11">
     <path class="verdulera-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -143,17 +143,5 @@
       </g>
     </g>
   </g>
-<g class="ap-pelo">
-        <path d="M74,34 C56,70 48,150 46,220 C62,212 74,180 76,102 C78,90 80,60 84,40 Z" fill="#1d1d1f"/>
-        <path d="M160,34 C176,70 184,150 188,220 C172,212 160,180 158,102 C156,90 154,60 150,40 Z" fill="#1d1d1f"/>
-      </g><g class="ap-pestanas" stroke="#161518" stroke-width="1.6" stroke-linecap="round" fill="none">
-      <path d="M83,71 l-5,-4 M85,69 l-3,-5"/><path d="M128,71 l5,-4 M126,69 l3,-5"/>
-      </g><path d="M103,100 q10,7 18,-4 q-8,9 -18,4 Z" fill="#c9473f"/><g class="ap-delantal">
-      <path d="M102,154 L91,192" stroke="#437b32" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M136,152 L151,192" stroke="#437b32" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M87,190 L155,190 L161,300 L81,300 Z" fill="#4e8f3a"/><path d="M75,296 L167,296 L177,480 Q121,490 65,480 Z" fill="#4e8f3a"/>
-      <path d="M75,296 L167,296" stroke="#437b32" stroke-width="5"/>
-      <path d="M103,238 h36 v26 q-18,6 -36,0 Z" fill="#437b32" opacity=".55"/>
-      <path d="M125,302 l10,26 M129,302 l-4,30" stroke="#437b32" stroke-width="3" stroke-linecap="round"/>
-      <path d="M167,306 L173,476" stroke="#437b32" stroke-width="1.4" opacity=".7"/>
-    </g></svg>
+<g class="ap-trenza"><ellipse cx="70" cy="122" rx="12" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><ellipse cx="81" cy="142.66666666666666" rx="11.4" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><ellipse cx="76" cy="163.33333333333334" rx="10.8" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><ellipse cx="87" cy="184" rx="10.2" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><ellipse cx="82" cy="204.66666666666669" rx="9.6" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><ellipse cx="93" cy="225.33333333333334" rx="9" ry="14.88" fill="#a8642c" stroke="#865023" stroke-width="1.4"/><rect x="83" y="232" width="18" height="9" rx="4" fill="#1d1d1f"/><path d="M84,240 Q92,272 98,240 Z" fill="#a8642c"/></g>
+      <path class="ap-flequillo" d="M54,74 C48,-8 182,-14 178,66 C168,44 120,42 110,40 C94,50 70,54 54,74 Z" fill="#a8642c"/><path class="ap-vincha" d="M62,46 Q116,-22 170,40" stroke="#a8cf38" stroke-width="7" fill="none" stroke-linecap="round"/><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g></g></svg>

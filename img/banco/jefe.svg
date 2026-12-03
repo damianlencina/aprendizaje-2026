@@ -6,7 +6,7 @@
       }
 
       .jefe-cls-2 {
-        fill: #ee9b73;
+        fill: #d59d7b;
       }
 
       .jefe-cls-3 {
@@ -39,7 +39,7 @@
       }
 
       .jefe-cls-12 {
-        fill: #2f3440;
+        fill: #1d1d1f;
       }
 
       .jefe-cls-13 {
@@ -67,11 +67,11 @@
       }
 
       .jefe-cls-15 {
-        fill: #ffc19d;
+        fill: #f2b28c;
       }
 
       .jefe-cls-16 {
-        fill: #3d6fa8;
+        fill: #ffffff;
       }
 
       .jefe-cls-17 {
@@ -143,7 +143,7 @@
       </g>
     </g>
   </g>
-<g class="ap-cuello" fill="#ffffff"><path d="M86,148 L104,156 L112,180 Z"/><path d="M152,146 L134,156 L126,180 Z"/></g><g class="ap-credencial">
+<g class="ap-cuello" fill="#e3e6ea"><path d="M86,148 L104,156 L112,180 Z"/><path d="M152,146 L134,156 L126,180 Z"/></g><g class="ap-credencial">
       <path d="M102,156 L113,238" stroke="#006ea0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <path d="M136,154 L117,238" stroke="#006ea0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <rect x="99" y="238" width="32" height="40" rx="4" fill="#fff"/><rect x="99" y="238" width="32" height="11" rx="4" fill="#006ea0"/>
