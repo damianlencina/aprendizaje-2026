@@ -64,7 +64,7 @@ window.PUNTOS = {
       nota: '303 auxiliares, 33 sucursales completadas, incluso Neuquén y Mendoza.' },
 
     { nombre: 'Crecer', escena: 'azul', tipo: 'acto', acto: '2', tag: 'Parte 2 de 3 · Crecer', forma: { tipo: 'fondo' },
-      titulo: 'Formar __a quienes lideran.__', bajada: 'Programas para cada escalón, nuevas regiones y oficios que se aprenden en COTO.', nota: 'Parte 2: crecer (unos 4 minutos con el juego; el reloj debería ir por 8:30 al terminar). Liderazgo, NOA, Academia, Frigoríficos, Oficios y el primer juego.' },
+      titulo: 'Formar __a quienes lideran.__', bajada: 'Un programa para cada etapa del desarrollo.', nota: 'Parte 2: crecer (unos 4 minutos con el juego; el reloj debería ir por 8:30 al terminar). Liderazgo, NOA, Academia, Frigoríficos, Oficios y el primer juego.' },
 
     { nombre: 'Liderazgo Sucursal', escena: 'papel', numero: '386', programa: 'Programas de Liderazgo Sucursal',
       frase: '**colaboradores** ((participaron de los programas.))', bajada: 'Un programa para cada etapa del desarrollo.', ley: '1 punto = 1 colaborador',
@@ -85,11 +85,11 @@ window.PUNTOS = {
       forma: { tipo: 'personas', grupos: [{ n: 47, etq: 'Vendedores|de electro' }, { n: 77, etq: 'Jefes|de NOA' }] },
       nota: 'El Nuevo Programa de Formación Comercial NOA: 47 vendedores de electro y 77 jefes de NOA.' },
 
-    { nombre: 'Academia Líderes Central', escena: 'noche', layout: 'centro', numero: '99',
+    { nombre: 'Academia Líderes Central', escena: 'noche', numero: '99',
       frase: '**líderes** ((en la ==Academia de Liderazgo==.))',
       forma: { tipo: 'bloque', n: 99, estilo: 'p', entrada: 'ola' },
-      detalles: [{ n: '$160 M', t: '**invertidos** en Di Tella.' }],
-      nota: 'La Academia de Liderazgo para Líderes de Central: 99. Y $160 millones invertidos en Di Tella.' },
+      detalles: [{ n: '$160 M', t: '**invertidos**.' }],
+      nota: 'La Academia de Liderazgo para Líderes de Central: 99. Y $160 millones invertidos.' },
 
     { nombre: 'Frigoríficos', escena: 'azul', numero: '110', programa: 'Liderazgo en Frigoríficos',
       frase: '**líderes** ((en dos ediciones.))', ley: '1 punto = 1 líder',
@@ -116,7 +116,7 @@ window.PUNTOS = {
       nota: 'Tres rondas. Cada una: clic y los puntos empiezan a caerse (12 s). Clic: se revela. Al final, quiénes acertaron primero.' },
 
     { nombre: 'Crear', escena: 'noche', tipo: 'acto', acto: '3', tag: 'Parte 3 de 3 · Crear', forma: { tipo: 'fondo' },
-      titulo: 'Lo que __creamos__ para que se aprenda mejor.', bajada: 'Empezando por el marco: desarrollamos la **Política de Formación**. Y después, e-learning: los cursos, nuestro propio sistema para hacerlos, los Edu Point, los manuales y las plataformas.', nota: 'Parte 3: crear (unos 5 minutos con el juego final; cierre a los 14 o 15 minutos). Desarrollamos la Política de Formación (el marco). Después, e-learning: cómo se ven los cursos, nuestro sistema, los 17 cursos, los Edu Point, los 3 manuales, Aprendizaje COTO y Moodle, lo demás y el juego final.' },
+      titulo: 'Lo que __creamos__ para que se aprenda mejor.', nota: 'Parte 3: crear (unos 5 minutos con el juego final; cierre a los 14 o 15 minutos). Lo cuentan las que siguen: la Política de Formación (el marco) y el e-learning: cómo se ven los cursos, nuestro sistema, los 17 cursos, los Edu Point, Aprendizaje COTO y Moodle, lo demás y el juego final.' },
 
     { nombre: 'Así se ven los cursos', escena: 'claro', layout: 'sangre', tag: 'E-learning',
       titulo: 'Cursos que __se juegan__',
@@ -171,17 +171,6 @@ window.PUNTOS = {
       ],
       detalles: [{ t: 'Cada sector, **con su color y su ícono:** el número es cuántos contenidos tiene.' }],
       nota: '16 Edu Point con 264 contenidos. Cada baldosa es un sector con su color y su ícono del manual; el número, cuántos contenidos tiene.' },
-
-    { nombre: 'Manuales', escena: 'papel', tag: 'Tres manuales, un mismo marco', ancha: true, fuente: 'Informe e-learning 2026, equipo e-learning',
-      titulo: '__3 manuales__ para que todos los cursos hablen igual',
-      forma: { tipo: 'fondo', ancha: true },
-      mosaico: [
-        { n: '1', t: '**Diseño:** cómo se ven los cursos.' },
-        { n: '2', t: '**Contenido:** cómo se escriben.' },
-        { n: '3', t: '**Audiovisual:** cómo se animan los videos.' }
-      ],
-      cierre: 'Las reglas que sigue nuestro sistema, ==en un solo lugar y con buscador.==',
-      nota: 'Diseño (Vane, 22/10), Contenido (Flor, 06/11) y Audiovisual (Eve, en su etapa final). Diseño y contenido, unificados con buscador.' },
 
     { nombre: 'Plataforma', escena: 'azul', tag: 'Dos saltos de plataforma',
       titulo: '__Aprendizaje COTO__ nueva y __Moodle__ mejorado',

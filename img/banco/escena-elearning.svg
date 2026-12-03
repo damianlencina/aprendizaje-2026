@@ -83,7 +83,7 @@
     <clipPath id="ingresanta-clippath-1">
       <rect class="ingresanta-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M52,110 C42,-16 190,-18 180,102 Q116,82 52,110 Z" fill="#6b3a1f"/>
+  </defs><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M50,58 C42,-22 190,-24 182,54 C188,132 194,188 192,242 Q116,266 40,242 C40,188 44,132 50,58 Z" fill="#532d18"/>
   
   <g id="ingresanta-Capa_11" data-name="Capa 11">
     <path class="ingresanta-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -142,8 +142,12 @@
       </g>
     </g>
   </g>
-<g class="ap-trenza"><ellipse cx="70" cy="122" rx="12" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><ellipse cx="81" cy="142.66666666666666" rx="11.4" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><ellipse cx="76" cy="163.33333333333334" rx="10.8" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><ellipse cx="87" cy="184" rx="10.2" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><ellipse cx="82" cy="204.66666666666669" rx="9.6" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><ellipse cx="93" cy="225.33333333333334" rx="9" ry="14.88" fill="#6b3a1f" stroke="#562e19" stroke-width="1.4"/><rect x="83" y="232" width="18" height="9" rx="4" fill="#1d1d1f"/><path d="M84,240 Q92,272 98,240 Z" fill="#6b3a1f"/></g>
-      <path class="ap-flequillo" d="M54,74 C48,-8 182,-14 178,66 C168,44 120,42 110,40 C94,50 70,54 54,74 Z" fill="#6b3a1f"/><path class="ap-vincha" d="M62,46 Q116,-22 170,40" stroke="#a8cf38" stroke-width="7" fill="none" stroke-linecap="round"/><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g></g></svg><g class="mu-escritorio"><rect x="66" y="400" width="668" height="300" fill="#b8c2cd"/><rect x="66" y="400" width="668" height="40" fill="#a9b4c1"/><rect x="50" y="390" width="700" height="20" rx="6" fill="#dfe4ea"/><rect x="74" y="410" width="14" height="290" fill="#c9d0d8"/><rect x="712" y="410" width="14" height="290" fill="#c9d0d8"/><rect x="50" y="408" width="700" height="6" fill="#c9d0d8"/></g><g class="mu-compu">
+<g class="ap-melena">
+        <path d="M66,44 C48,102 46,158 50,214 C58,208 68,198 72,178 C68,122 66,88 76,60 Z" fill="#6b3a1f"/>
+        <path d="M166,42 C184,102 188,158 184,208 C176,204 166,194 162,174 C166,122 168,88 158,58 Z" fill="#6b3a1f"/>
+        <path d="M56,82 C46,-4 82,-18 102,-14 C174,-16 188,36 176,82 C168,56 154,46 124,48 C100,50 82,52 68,70 C64,74 60,78 56,82 Z" fill="#6b3a1f"/>
+        <path d="M98,-12 C112,8 138,26 166,60" stroke="#864927" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>
+      </g><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g></g></svg><g class="mu-escritorio"><rect x="66" y="400" width="668" height="300" fill="#b8c2cd"/><rect x="66" y="400" width="668" height="40" fill="#a9b4c1"/><rect x="50" y="390" width="700" height="20" rx="6" fill="#dfe4ea"/><rect x="74" y="410" width="14" height="290" fill="#c9d0d8"/><rect x="712" y="410" width="14" height="290" fill="#c9d0d8"/><rect x="50" y="408" width="700" height="6" fill="#c9d0d8"/></g><g class="mu-compu">
       <rect x="360" y="179.2" width="320" height="210.8" rx="10" fill="#2b2f3a"/>
       <rect x="379.2" y="189.2" width="281.6" height="186.8" rx="4" fill="#ffffff"/>
       <rect x="379.2" y="189.2" width="281.6" height="35.064" rx="4" fill="#006ea0"/>

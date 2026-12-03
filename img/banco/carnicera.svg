@@ -84,7 +84,7 @@
     <clipPath id="carnicera-clippath-1">
       <rect class="carnicera-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Carnicera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M52,110 C42,-16 190,-18 180,102 Q116,82 52,110 Z" fill="#1d1d1f"/>
+  </defs><title>Carnicera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><g class="ap-rodete"><ellipse cx="122" cy="2" rx="30" ry="22" fill="#1d1d1f"/><path d="M100,10 q22,-14 44,0" stroke="#2e2e32" stroke-width="2" fill="none" opacity=".5"/></g>
   
   <g id="carnicera-Capa_11" data-name="Capa 11">
     <path class="carnicera-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -143,8 +143,7 @@
       </g>
     </g>
   </g>
-<g class="ap-trenza"><ellipse cx="70" cy="122" rx="12" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="81" cy="142.66666666666666" rx="11.4" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="76" cy="163.33333333333334" rx="10.8" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="87" cy="184" rx="10.2" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="82" cy="204.66666666666669" rx="9.6" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><ellipse cx="93" cy="225.33333333333334" rx="9" ry="14.88" fill="#1d1d1f" stroke="#171719" stroke-width="1.4"/><rect x="83" y="232" width="18" height="9" rx="4" fill="#1d1d1f"/><path d="M84,240 Q92,272 98,240 Z" fill="#1d1d1f"/></g>
-      <path class="ap-flequillo" d="M54,74 C48,-8 182,-14 178,66 C168,44 120,42 110,40 C94,50 70,54 54,74 Z" fill="#1d1d1f"/><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g><g class="ap-delantal">
+<g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g><g class="ap-delantal">
       <path d="M102,154 L91,192" stroke="#d2d2cf" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M136,152 L151,192" stroke="#d2d2cf" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M87,190 L155,190 L161,300 L81,300 Z" fill="#f4f4f1"/><path d="M75,296 L167,296 L177,480 Q121,490 65,480 Z" fill="#f4f4f1"/>
