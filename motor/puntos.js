@@ -619,7 +619,7 @@
   document.body.appendChild(qrf);
   function qrFijo(p) {
     const url = C.sala && C.sala.publico, idx = PARADAS.findIndex((q) => q.tipo === 'sumate');
-    const ver = !!url && !PUBLICO && idx >= 0 && actual.i > idx && !['juego', 'escenario', 'sumate'].includes(p.tipo) && p.layout !== 'sangre';
+    const ver = !!url && !PUBLICO && idx >= 0 && actual.i > idx && !['juego', 'escenario', 'sumate'].includes(p.tipo) && p.layout !== 'sangre' && p.qr !== false;   // qr: false (04/12): una pantalla llena, como la lista de cursos
     if (ver && !qrf.firstChild && typeof qrcode === 'function') { const q = qrcode(0, 'M'); q.addData(url); q.make(); qrf.innerHTML = q.createSvgTag({ cellSize: 3, margin: 2, scalable: true }) + '<span>Sumate</span>'; }
     qrf.hidden = !ver;
   }

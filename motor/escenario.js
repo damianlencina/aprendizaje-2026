@@ -99,8 +99,8 @@ window.Escenario = (function () {
     /* los muebles: los mismos dibujos, grandes, al centro */
     const mueble = el('g', { class: 'mueble' }, g);
     if (id === 'salon') {
-      if (datos.gondolaFrio) el('image', { href: datos.gondolaFrio, x: 300, y: 170, width: 260, height: 390, preserveAspectRatio: 'xMidYMax meet' }, mueble);
-      if (datos.gondola) el('image', { href: datos.gondola, x: 520, y: 330, width: 260, height: 230, preserveAspectRatio: 'xMidYMax meet' }, mueble);
+      /* 04/12 (usuario): solo la góndola de las gaseosas, grande y centrada (la heladera de arriba quedaba fea) */
+      if (datos.gondola) el('image', { href: datos.gondola, x: 310, y: 250, width: 380, height: 310, preserveAspectRatio: 'xMidYMax meet' }, mueble);
     } else {
       const k = { entrada: .68, cajas: 1.6, carniceria: .8, verduleria: 1.6 }[id] || 1;
       const inner = el('g', { transform: `translate(${500 - 150 * k} ${560 - 780 * k}) scale(${k})` }, mueble);
@@ -124,6 +124,16 @@ window.Escenario = (function () {
   /* Dar vuelta a la mitad de las personas para que se miren entre ellas; `espejar: false` si son de frente (llevan texto, como el logo de COTO). */
   const espeja = (datos) => !(datos && datos.espejar === false);
   const estrella = (cx, cy, r) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); } return d + 'Z'; };
+  /* una fruta chica y plana, como el resto del dibujo (la verdulería, 04/12) */
+  function fruta(p, cx, cy, tipo) {
+    const C = { manzana: '#E4251E', naranja: '#F2A033', pera: '#A8CF38', limon: '#F5D33A' }[tipo], o = '#1E2D46';
+    if (tipo === 'pera') el('path', { d: `M${cx} ${cy - 13}c6 0 7 7 6 10c5 3 7 7 6 11c-1 6-7 7-12 7s-11-1-12-7c-1-4 1-8 6-11c-1-3 0-10 6-10z`, fill: C, stroke: o, 'stroke-width': 1.6 }, p);
+    else if (tipo === 'limon') el('ellipse', { cx, cy: cy + 2, rx: 14, ry: 11, fill: C, stroke: o, 'stroke-width': 1.6 }, p);
+    else el('circle', { cx, cy: cy + 1, r: 12.5, fill: C, stroke: o, 'stroke-width': 1.6 }, p);
+    if (tipo === 'manzana' || tipo === 'pera') { el('path', { d: `M${cx} ${cy - 10}q1-5 3-7`, stroke: '#6b3a1f', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }, p); el('ellipse', { cx: cx + 6, cy: cy - 13, rx: 5, ry: 2.6, fill: '#4E8F3A', transform: `rotate(-25 ${cx + 6} ${cy - 13})` }, p); }
+    if (tipo === 'naranja') { el('circle', { cx, cy: cy - 10, r: 1.8, fill: '#4E8F3A' }, p); el('circle', { cx: cx - 4, cy: cy - 2, r: 3, fill: '#FFFFFF', opacity: .35 }, p); }
+    if (tipo === 'manzana') el('circle', { cx: cx - 5, cy: cy - 3, r: 3, fill: '#FFFFFF', opacity: .35 }, p);
+  }
   /* los muebles, planos y en un solo color (como el bar y el gimnasio de los minijuegos) */
   const DIBUJOS = {
     entrada(p, s) {
@@ -161,7 +171,9 @@ window.Escenario = (function () {
         const x = s.x + 22 + k * 88, y = PISO - 76 - f * 96;
         el('rect', { x, y, width: 80, height: 64, rx: 6, fill: f ? T.med : T.osc }, p);
         el('path', { d: `M${x + 8} ${y + 22}h64M${x + 8} ${y + 42}h64`, stroke: T.cla, 'stroke-width': 3, 'stroke-linecap': 'round' }, p);
-        for (let j = 0; j < 3; j++) el('circle', { cx: x + 16 + j * 24, cy: y - 8, r: 13, fill: [T.cla, T.lav, T.med][(f + k + j) % 3], stroke: T.osc, 'stroke-width': 2 }, p);
+        /* 04/12 (usuario): frutas de verdad en cada cajón, no círculos */
+        const tipo = ['manzana', 'naranja', 'pera', 'limon', 'naranja', 'manzana'][f * 3 + k];
+        for (let j = 0; j < 3; j++) fruta(p, x + 16 + j * 24, y - 9 - (j === 1 ? 3 : 0), tipo);
       }
     }
   };

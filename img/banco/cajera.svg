@@ -6,7 +6,7 @@
       }
 
       .cajera-cls-2 {
-        fill: #7c4a30;
+        fill: #e0aa8a;
       }
 
       .cajera-cls-3 {
@@ -67,7 +67,7 @@
       }
 
       .cajera-cls-15 {
-        fill: #8d5436;
+        fill: #ffc19d;
       }
 
       .cajera-cls-16 {
@@ -84,7 +84,10 @@
     <clipPath id="cajera-clippath-1">
       <rect class="cajera-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Cajera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><path class="ap-pelo-atras" d="M50,58 C42,-22 190,-24 182,54 C188,132 194,188 192,242 Q116,266 40,242 C40,188 44,132 50,58 Z" fill="#2d1c13"/>
+  </defs><title>Cajera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><g class="ap-pelo-atras">
+        <path d="M64,44 C34,88 30,142 42,188 C54,218 30,248 46,286 C62,256 80,218 86,174 L100,132 Z" fill="#3a2418"/>
+        <path d="M168,48 C188,78 186,152 170,178 L126,138 Z" fill="#301e14"/>
+      </g>
   
   <g id="cajera-Capa_11" data-name="Capa 11">
     <path class="cajera-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
@@ -144,8 +147,6 @@
     </g>
   </g>
 <g class="ap-melena">
-        <path d="M66,44 C48,102 46,158 50,214 C58,208 68,198 72,178 C68,122 66,88 76,60 Z" fill="#3a2418"/>
-        <path d="M166,42 C184,102 188,158 184,208 C176,204 166,194 162,174 C166,122 168,88 158,58 Z" fill="#3a2418"/>
-        <path d="M56,82 C46,-4 82,-18 102,-14 C174,-16 188,36 176,82 C168,56 154,46 124,48 C100,50 82,52 68,70 C64,74 60,78 56,82 Z" fill="#3a2418"/>
-        <path d="M98,-12 C112,8 138,26 166,60" stroke="#492d1e" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M181,92 C188,42 174,-16 122,-16 C66,-20 38,38 46,88 C50,104 58,124 68,132 C62,102 58,88 66,62 C82,46 100,40 128,30 C134,40 154,44 164,60 C170,66 176,78 181,92 Z" fill="#3a2418"/>
+        <path d="M128,-10 C112,22 80,38 62,74" stroke="#4b2f1f" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5"/>
       </g><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g></g></svg>

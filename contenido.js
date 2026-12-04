@@ -2,11 +2,11 @@ window.PUNTOS = {
   titulo: 'Detrás de cada número, una persona · Aprendizaje COTO 2026',
   archivo: 'aprendizaje-coto-2026',
   marca: 'Área de Aprendizaje · COTO',
-  fuente: 'Área de Aprendizaje, gestión 2026 (a confirmar)',
+  // fuente general: sacada el 04/12 (pedido del usuario); las pantallas del informe e-learning tienen la suya
   duracion: 15,   // minutos: el reloj de ensayo de las notas
   musica: 'audio/musica.mp3',   // la del Informe e-learning 2026: suena con el botón de música del menú (o la tecla S)
   foto: 'img/equipo.jpg',
-  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO, con el uniforme y el pulgar arriba' },
+  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO, con la remera de COTO y el pulgar arriba' },
   sala: {
     id: 'aprendizaje-2026',
     // el proyecto de Firebase «Aprendizaje 2026» (02/12). Estos datos no son secretos: la seguridad la ponen las
@@ -120,14 +120,15 @@ window.PUNTOS = {
 
     { nombre: 'Así se ven los cursos', escena: 'claro', layout: 'sangre', tag: 'E-learning',
       titulo: 'Cursos que __se juegan__',
-      bajada: 'Pantallas reales de nuestros cursos: prácticas, mini juegos, repasos y animaciones.',
+      bajada: 'Se aprende haciendo: pantallas reales de nuestros cursos.',
       muro: ['lamina', 'minijuego-diapo', 'practica', 'repaso', 'juego', 'etapas', 'anim', 'cierre', 'compromisos', 'contador', 'estados', 'gate-popups', 'prediccion', 'swap', 'torta', 'zonas-popup', 'video-fondo'].map((f) => 'img/cursos/' + f + '.jpg'),
       pasos: [{}],
       detalles: [
-        { t: 'Gamificación de serie: **logros, puntos y medallas** en cada curso.' },
-        { en: 1, t: '**4 juegos interactivos y 1 simulador** (la impresión de obleas), y portadas animadas.' }
+        { t: '**Gamificación en cada curso:** logros, puntos y medallas de bronce, plata y oro.' },
+        { en: 1, t: '**Simuladores de tareas reales:** se practica con las pantallas de los sistemas, como GESCOM o la impresión de obleas.' },
+        { en: 1, t: '**4 juegos interactivos**, con minijuegos tipo videojuego.' }
       ],
-      nota: 'Así se ven: pantallas reales. Clic: los juegos y el simulador.' },
+      nota: 'Así se ven: pantallas reales. Gamificación de serie en cada curso (logros, puntos y medallas de bronce, plata y oro). Clic: los simuladores, que reproducen las pantallas reales de los sistemas (GESCOM, la impresión de obleas) para practicar la tarea antes de hacerla, y los 4 juegos interactivos.' },
 
     { nombre: 'Nuestro sistema', escena: 'noche', tag: 'Un sistema propio', ancha: true, fuente: 'Informe e-learning 2026, equipo e-learning',
       titulo: 'Creamos __nuestro propio sistema__ para hacer cursos',
@@ -147,6 +148,23 @@ window.PUNTOS = {
       pasos: [{}],
       detalles: [{ n: '12', t: '**nuevos**', c: 'medio' }, { n: '5', t: '**actualizados**', c: 'claro' }, { en: 1, n: '7', t: '**en desarrollo**, antes de fin de año.', c: 'gris' }],
       nota: '17 cursos e-learning para sucursales y Central: los 12 nuevos y los 5 actualizados. Clic: los 7 en desarrollo, que llegan antes de fin de año.' },
+
+    /* 04/12 (usuario: «nos falta una diapo más para ver los nombres de todos los cursos»): la línea del año, que hasta el
+       03/12 estaba en la pantalla del 17, ahora va aparte, después del gráfico. */
+    { nombre: 'Los cursos del año', escena: 'papel', tag: 'E-learning', qr: false, fuente: 'Informe e-learning 2026, equipo e-learning',
+      titulo: 'Los __17 cursos__, uno por uno',
+      forma: { tipo: 'fondo' },
+      linea: [
+        { m: 'Febrero y marzo', items: ['Cumples de Zona', 'Toma de inventario en Electro', 'Armados de frutas y verduras'] },
+        { m: 'Abril a junio', items: [{ t: 'Conociendo al cliente', marca: 'actualizado' }, 'Relevamiento de clases (NOA)', 'Cobradores de Coto Digital'] },
+        { m: 'Julio y agosto', items: ['Introducción al STS', 'Inducción en Riesgos Laborales', { t: 'Limpieza con ECONOR', marca: 'actualizado' }] },
+        { m: 'Septiembre', items: ['Seguridad alimentaria', 'Uso de sucursales 3 (NOA)'] },
+        { m: 'Octubre', items: ['PLU set a Compras (NOA)', { t: 'Prevención cardiovascular', marca: 'actualizado' }, { t: 'Seguridad de la información', marca: 'actualizado' }] },
+        { m: 'Noviembre', items: ['Prevención LA/FT/FP 2026', { t: 'Surtido sin ventas', marca: 'actualizado' }, 'Hábitos saludables'] },
+        { m: 'Diciembre · en desarrollo', items: ['Sistema de liquidación (NOA)', 'Impresión de obleas', 'Código de ética', 'Limpieza con THAMES', 'Elaboración de facturas', 'Elaboración de empanadas', 'Mantenimiento de ULMA'], en: 1, aparte: true }
+      ],
+      pasos: [{}],
+      nota: 'Los 17 por nombre, mes a mes (los actualizados, marcados). Clic: los 7 que llegan en diciembre.' },
 
     { nombre: 'Edu Point', escena: 'claro', numero: '16', tag: 'Edu Point', fuente: 'Informe e-learning 2026, equipo e-learning',
       frase: '**sectores con su Edu Point** ((y 264 contenidos propios: videos, presentaciones y manuales.))',
