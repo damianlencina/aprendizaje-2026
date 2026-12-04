@@ -1,5 +1,6 @@
-{ "ancho": 800, "alto": 720, "titulo": "Una cajera de COTO en la caja",
+{ "ancho": 800, "alto": 720, "titulo": "Una cajera y un cajero de COTO en la caja",
   "capas": [
-    { "svg": "../cajera.svg", "x": 300, "y": 30, "alto": 640 },
-    { "mueble": "caja", "x": 90, "y": 420, "ancho": 640 }
+    { "svg": "../cajero.svg", "x": 400, "y": 20, "alto": 650 },
+    { "svg": "../cajera.svg", "x": 150, "y": 40, "alto": 630 },
+    { "mueble": "caja", "x": 60, "y": 420, "ancho": 680 }
   ] }

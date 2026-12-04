@@ -1,4 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 720" role="img" aria-label="Una cajera de COTO en la caja"><title>Una cajera de COTO en la caja</title><svg x="300" y="30" width="221.3" height="640" viewBox="0 -34 238.28 689.13"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 720" role="img" aria-label="Una cajera y un cajero de COTO en la caja"><title>Una cajera y un cajero de COTO en la caja</title><svg x="400" y="20" width="236.4" height="650" viewBox="0 0 238.28 655.13"><defs>
+    <style>
+      .cajero-cls-1 {
+        fill: #0d0f0e;
+      }
+
+      .cajero-cls-2 {
+        fill: #e0aa8a;
+      }
+
+      .cajero-cls-3 {
+        fill: #d0130d;
+      }
+
+      .cajero-cls-4 {
+        fill: #161518;
+      }
+
+      .cajero-cls-5 {
+        fill: #fff;
+      }
+
+      .cajero-cls-6, .cajero-cls-7, .cajero-cls-8, .cajero-cls-9, .cajero-cls-10, .cajero-cls-11 {
+        fill: none;
+      }
+
+      .cajero-cls-6, .cajero-cls-8, .cajero-cls-9, .cajero-cls-11 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cajero-cls-6, .cajero-cls-8, .cajero-cls-10, .cajero-cls-11 {
+        stroke-width: .64px;
+      }
+
+      .cajero-cls-6, .cajero-cls-9 {
+        stroke: #e5916c;
+      }
+
+      .cajero-cls-12 {
+        fill: #2b4166;
+      }
+
+      .cajero-cls-13 {
+        clip-path: url(#cajero-clippath-1);
+      }
+
+      .cajero-cls-8 {
+        stroke: #1a1d35;
+      }
+
+      .cajero-cls-9 {
+        stroke-width: .69px;
+      }
+
+      .cajero-cls-10 {
+        stroke-miterlimit: 10;
+      }
+
+      .cajero-cls-10, .cajero-cls-11 {
+        stroke: #161518;
+      }
+
+      .cajero-cls-14 {
+        fill: #0c181b;
+      }
+
+      .cajero-cls-15 {
+        fill: #ffc19d;
+      }
+
+      .cajero-cls-16 {
+        fill: #e4251e;
+      }
+
+      .cajero-cls-17 {
+        clip-path: url(#cajero-clippath);
+      }
+    </style>
+    <clipPath id="cajero-clippath">
+      <rect class="cajero-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
+    </clipPath>
+    <clipPath id="cajero-clippath-1">
+      <rect class="cajero-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
+    </clipPath>
+  </defs>
+  
+  <g id="cajero-Capa_11" data-name="Capa 11">
+    <path class="cajero-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
+    <g>
+      <path class="cajero-cls-15" d="M93.25,142.66l-2.61,23.34,36.7,5.86,25.19-20.85-5.21-12.38.87-39.63s12.38,3.69,16.83-10.31c0,0,1.09-18.57-12.81-11.62l-2.17,5.1-2.71.11s-11.73-6.95-6.73-43.86c0,0-14.11-15.53-29.97-1.63,0,0-15.82,20.93-35.2,14.17l.49,36.81s-3.75.9-4.89-10.18c0,0-12.7,5.62,4.8,18.81,0,0-3.18,28.17,18.32,34.36l-.9,11.89Z"/>
+      <path class="cajero-cls-2" d="M94.14,130.78s17.83,9.85,38.27-8.47c0,0-9.49,23.21-38.98,17.92l.71-9.45Z"/>
+      <path class="cajero-cls-6" d="M154.56,81.02s5.38-1.53,5.63,3.79c.03.7-.05,1.4-.21,2.08-.45,1.93-1.81,5.86-5.42,6.34"/>
+      <path class="cajero-cls-11" d="M107.5,102.93s10.75-.98,12.62-7.98"/>
+      <polyline class="cajero-cls-10" points="106.2 64.17 98.79 91.69 107.5 91.69"/>
+      <circle class="cajero-cls-4" cx="122.18" cy="75.19" r="3.2"/>
+      <circle class="cajero-cls-4" cx="89.01" cy="75.19" r="3.2"/>
+      <path class="cajero-cls-4" d="M84.31,62.06l11.01-1.36c.95-.12,1.54-1.11,1.18-2l-.1-.25c-.49-1.22-1.72-1.96-3.02-1.83l-8.07.81c-1.5.15-2.65,1.42-2.65,2.93v.24c0,.88.77,1.56,1.65,1.46Z"/>
+      <path class="cajero-cls-4" d="M129.95,56.56l-11.1.18c-.96.02-1.68-.88-1.45-1.82l.06-.26c.31-1.27,1.43-2.18,2.74-2.23l8.11-.31c1.51-.06,2.82,1.04,3.03,2.53l.03.24c.12.87-.55,1.65-1.43,1.67Z"/>
+    </g>
+    <line class="cajero-cls-8" x1="169.47" y1="208.35" x2="178.8" y2="244.83"/>
+    <polygon class="cajero-cls-12" points="48.46 613.82 93.9 613.82 115.4 390.54 149.27 613.82 194.87 613.82 183.38 335.88 53.33 335.88 48.46 613.82"/>
+    <path class="cajero-cls-16" d="M172.75,149.21c-13.29-6.43-25.44-10.56-25.44-10.56-15.2,24.1-30.29,22.75-30.29,22.75-20.85.16-23.78-18.73-23.78-18.73l-21.15,6.17c-3.44,1-6.79,2.3-9.98,3.87-3.68,1.81-6,5.57-5.99,9.66l.15,79.09-4.94,93.87c78.17,21.93,133.54,0,133.54,0l-6.08-90.5v-85.95c0-4.11-2.35-7.88-6.05-9.67Z"/>
+    <g>
+      <g class="cajero-cls-17">
+        <g class="cajero-cls-13">
+          <image width="259" height="86" transform="translate(124.08 208.35) scale(.16)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQMAAABSCAYAAABQdLEtAAAACXBIWXMAAEQgAABEIAG/mkNGAAAKsklEQVR4nO2da3MTRxqFH99lMNjGYEwcHJJKpVJJdmvzD/hp/ml830+bqk2x1G4IF8eJARsDvtvSfjjdTGuQL5JGdo84T9XU2JLMzNuX0+/p7hEjDIjV1dURYBSYBK4Dc8Ad4B7wZTjPAQ1gbFD3USEnwD6wBawDL4A14A1wDEwDt6hvfKAYd4FXwLNwvAL2UD3OobiWw3kBuAncCO9dD58bvewbP4cmcAh8QPW3geruf8Bv4fcmimEZuI/q8C6KcR6YIc/YUprAAfAO+BN4CjwGnqD2uoXa8Mnq6mqr/Mcjg7ijIARjwBQwCyyhAn4QjljQN8Jnci7gSLmgf0cNaR01tFngC2CFesYHheC9Bp6jzrIO7CCxu0N7R5kNrzfCMYnqfSDtqg9aKLYDJHaxDv8L/Ad4GT5zF/gatdF7SNxnUIxT5BlbSgsNTPvAWyR4j4FfgF+RuG+G95tlQRiv+m4SIWggRb0PfAd8D3yDlPcOGlGmwj3kXMCRtKAXw7GEGtUxGlWWUCO6Tf3iAwneEbr/BRTPBsoMGuH1RYr4Gii+sXCMkm+sLeAaEuhZdP8z4eeV8P5i+HkJ1ec1YALFmHNsKU0kXvGIAh3fO6EY2NrEoNLgOgjBV8APwN+RGCyH19N0si6jJhSFGTOEzXA+obBCN1EjqmN8LQpB2AXeo9T6EHWKmXDE+OJIGdtR7p2lRXuWEOtwO7x/E7XPspCnMdaBGOM+iu8Z8C/gnyhLeI7q9jjNDirLDJI5gikKIfgR+Ec4r1B46DopbcooxSg4gQTgEBX+ZHLkPkqeRYxxHHX6W6hhxdcmqG98aceOcV5DmSqo7U5RxFi3+CLpoHwLCfwexXzJZvj9hCQ7qNImjKCOMIuswQ9ICH5CwjBPMZlW10KGoqBHUaNpJq/HTKDu8Y1QpMeTyXuj1G+U7EQ6cE0gQYD2+huGGMvzdsvICr1AcwqH6R9UMssdsoIJ5MeWkRD8DPwNTcYMixBE0hEm9ct1F4KUdASNcQ5DJ4l8TnU4gua1PqDJ4Q1kkQ4ePnzYevToEVBdZhCXEOdQVvB9OFYYPiFIGbZ4TmOY4xzm2EDxpZbvDu1L3sfxg31PbiVzBdGfrKDlmeXSRYe90I3JkdQSzVCsosQJ7o/9soqZ7qg815HqdNpwYyEw5uqIVmiCMyZIqxKDuOwU16FvobSkTmvsxnzW9CUGpeXEWZQZ3EbCMIGFwJgciPsOjtD+iiNKy4rQf2ZQnpy4i7MCY3IibiSLz2a8o9hI1iQRhCrEIFqEBZQZzFLsx7cYGHP1xN2I2+jBuu3w+0n6oZ7F4BSLsIAtgjE5kW5Nfod2IX7MDNLtyP1kBrYIxuRPfMBuDz2P8D78fEyFcwa2CMbkTZwvOEAisIWyg2gR+hcDWwRjakGaFWyhL6r5+AUn5Q/3mhnYIhiTPy20jPgBTRy+IjyTQIcvN+lHDGwRjMmX1CJsIyF4g4ThiJJFgB7EwBbBmFoQLcIu+v6Cv8J5lw6Th9BbZmCLYEz+dLII25xiEaB3MbBFMCZfurYI0KUY2CIYUwu6tgjQfWZgi2BM/nRtEaA3MbBFMCZferII0IUY2CIYUwt6sgjQXWZgi2BM/vRkEaB7MbBFMCZferYIcEExsEUwphb0bBHg4pmBLYIx+dOzRYDuxMAWwZh86csiwAXEwBbBmFrQl0WAi2UGtgjG5E9fFgEuLga2CMbkS98WAc4RA1sEY2pB3xYBzs8MbBGMyZ++LQJcTAxsEYzJl0osApwhBrYIxtSCSiwCnJ0Z2CIYkz+VWAQ4XwxsEYzJl8osApwiBrYIxtSCyiwCnJ4Z2CIYkz+VWQQ4WwxsEYzJl0otAnQQA1sEY2pBpRYBOmcGtgjG5E+lFgFOFwNbBGPypXKLACUxsEUwphZUbhHg08zAFsGY/KncIkBnMbBFMCZfBmIRIBEDWwRjasFALAK0Zwa2CMbkz0AsAnwqBrYIxuTLwCwCBDGwRTCmFgzMIkCRGdgiGJM/A7MI0C4GtgjG5MtALQLAqC2CMbVgoBYBilHfFsGYvBmoRYBCDGwRjMmXgVsEUGePFuEmtgjG5MjALQJICMaABjCHxGAemMYWwZhcGLhFgCIzmETZwM1wtkUwJg8uxSJA0eHHkCA0wnkMC4ExOXApFgHa9xmMJoeFwJg8SC3CawZkEaDzI8zGmDxoASfAHrAFbCBBqNwiwKdiUOk/bozpiyZwiDKBP4E1JAY7VGwRoBCDOEkRD4uCMVdLnCvYQQLwEonBJrBPxRYBJAYxFTkMFzkIN9Gs8kLGmAsT++Q+sgdrwO/AHyhLOGQA/XOUYtnifbjwu3ATJwxnhtAqHcPG5xbfsMWYCsFbJAS/Ac/Q5OEucFJ1VgDaWBQvvAmsI2+yiDYejTE8y4ypFYoFma6e1D3GTvGlq0TDEF+MMQ5UcVl8mOow7Y/PgcfheI7EYSBZAUgMmqWLP0VbkqMYNKi3IKQN6DA5RtDmqim0t6KuHaYc3wGaaQbFNYW2lscdpXWLMRWBIzSzvo+s7Dhqn9Moxjq20zTDOabICJ4D/wZ+AZ6gQXoHOB5EVgCFGByGG3iBtiPPoIY0gp5gnKIo6DoUdlrAsZPsIgv0FhXqGHogawHtvExjhPPjbJXOV0HMBMrxfQjv30DbzGfRU6gT1Ev0oggcU1jZNxSTaA1Uf+U6PO3/EM2NNL4jVIfRGjxGQvAr6pdxrmBg7W0EYHV1NT6sNA88AH4CfgZ+BO6jxtRA4pF7YyoX8B7qJK8pbNBb1DG+AL4O57QxpannWdc44epWX+JIckB7fOto7gck5MvAl+i5k/gAWh06SxTyAwqh20Aj5hoS9OsotgfAPSR8sZ3m3EahPb49JODRqj9FYvAECcEWYR5vUFkBqNDijcX1zBcUjeU43OgS6izX+HQEzYlOBbyFBOAlakh/oIY1hYRuG404i6izNDh7W3Z59eWQq5lsTSd+/6KIbw2JHUgMVoBvga+A2xS2L3dixhPr8BXFrHoqBvfDew8o2ml8tiZnyvG9ob0eX6B2G3cbDlQIIGno4RuP4hzBPCrkb8OxjDpLaiFyLOzTCngNFfI6Ut891GDuAt+E4y4aWW6G83U6xxmvsYMqaodiUucyBSGdcV6nPb4dVLczqIM8QGJwBwl6HcQginp8OGcjHHFv/gFqq7dR+1xB2cE89RC8cnyvKLYbv6HUtgYtBFAa9RJBSL8CbQl1lEXav/gkx8I+rYBfowa0jYQgTj7dQDFFoZsN5wVOjzO9Rqy0g/D6ZRFtShS+TSR+Mb44gTiFYryN4kxHzRwzu0ga3w4SvG0U6weKpe9xNHk4h7KgW7QPVrnG2Cm+dyi2HYqM8xhoXYYQQIfCSr4TcRIV9Ew4Zvl0xMypsC9awDGlH0X+eRqNltMU8c7SOc7yNcqZwWWSWqJ92uNrUiwrxhinkRDUwU9D581wR6iDpEuL4xRP3DbI28amnBVfk0vKBlI6FlgQhJgljKMGNUX+jzhfuIBLMcYjbVi5zxnEe0knMtsaUCnG+EU2OdbbaXSaqG11iDHupThv4jc3zo3vMjmz0JLGFAu8DoXdVQGHGKG7OHNYTUjvhbMaUCnGunFufOH9usZ4ofgugwsXXM0Ku+cC7iLObCrRGGOMMcaYavk/6qfZZ3f/Kb8AAAAASUVORK5CYII="/>
+        </g>
+      </g>
+      <path class="cajero-cls-5" d="M165.29,210.79c0-.44-.18-.89-.5-1.2-.33-.33-.75-.51-1.2-.51l-6.03.03h0c-.67,0-1.3.27-1.76.73-.06-.09-.12-.16-.18-.23-.33-.33-.75-.51-1.2-.51l-6.03.03c-.68,0-1.32.27-1.78.73-.06-.07-.12-.14-.18-.21-.33-.31-.75-.5-1.2-.49l-6.04.02h0c-.67,0-1.3.28-1.77.72-.06-.07-.11-.14-.18-.21-.32-.31-.75-.48-1.2-.48l-6.04.02c-1.07,0-2.03.67-2.39,1.67h0s0,.03,0,.03l-2.7,8.25v.02c-.05.17-.08.34-.08.5,0,.92.77,1.69,1.7,1.7h.01l6.04-.02c.67,0,1.3-.29,1.77-.73.31.43.82.71,1.38.71h.01l6.03-.02c.67,0,1.3-.28,1.77-.74.3.43.81.71,1.38.72h.01s0,0,0,0l6.03-.02c.67,0,1.3-.29,1.76-.73.31.43.81.71,1.39.72h0l6.03-.02c1.1,0,2.09-.75,2.41-1.79h0s2.67-8.16,2.67-8.16v.03c.06-.18.09-.38.09-.58"/>
+      <path class="cajero-cls-3" d="M148.36,210.11c-.67,0-1.26.46-1.47,1.05l-2.7,8.27c-.02.06-.03.13-.03.21,0,.38.34.71.73.71l6.03-.02c.69,0,1.28-.47,1.47-1.09l2.68-8.19c.03-.07.05-.17.05-.24,0-.4-.33-.73-.73-.73l-6.03.02"/>
+      <path class="cajero-cls-5" d="M148.74,219.37h-.96c-.22,0-.39-.18-.39-.38,0-.04,0-.1.02-.13h.01s1.74-5.35,1.74-5.35c.06-.17-.05-.31-.23-.31h-1.19c-.21,0-.39-.17-.39-.38,0-.04,0-.09.02-.12l.33-1.04c.09-.3.27-.54.59-.54l5.13-.02c.21,0,.39.17.39.38,0,.04,0,.09-.02.13l-.3,1.06c-.08.3-.35.51-.68.51h-1.21c-.19,0-.38.15-.43.32l-1.73,5.33c-.09.32-.36.53-.7.53"/>
+      <path class="cajero-cls-3" d="M139.15,210.17c-.67,0-1.26.43-1.47,1.05l-2.69,8.24c-.02.07-.04.14-.04.21,0,.39.35.71.74.72l6.03-.02c.69,0,1.28-.47,1.48-1.1l2.67-8.17c.02-.07.04-.16.04-.26,0-.38-.32-.7-.72-.7l-6.04.02"/>
+      <path class="cajero-cls-3" d="M157.55,210.08c-.66,0-1.26.47-1.46,1.05l-2.7,8.27c-.02.05-.04.13-.04.21,0,.38.35.71.74.71l6.03-.02c.69,0,1.29-.47,1.48-1.08l2.67-8.19c.03-.07.04-.17.04-.24,0-.4-.32-.73-.72-.73l-6.03.02"/>
+      <path class="cajero-cls-3" d="M129.96,210.2c-.67,0-1.26.45-1.47,1.05l-2.69,8.25c-.03.06-.04.13-.04.2,0,.41.34.72.73.72l6.04-.02c.69,0,1.28-.47,1.48-1.09l2.67-8.17c.03-.08.04-.17.04-.26,0-.4-.32-.71-.71-.71l-6.04.02"/>
+      <path class="cajero-cls-5" d="M134.46,213.23c.33,0,.58-.22.67-.52l.34-1.03s.02-.08.02-.1c0-.23-.17-.41-.39-.41h-4.56c-.58.01-1.2.48-1.39,1.07l-2,6.12c-.18.57.13,1.06.71,1.06h4.56c.32-.02.63-.25.72-.53l.35-1.06s.01-.07.01-.11c0-.21-.17-.38-.39-.38h-3.04c-.21.01-.39-.17-.39-.37,0-.04.02-.13.02-.13l1.01-3.08c.09-.29.4-.51.68-.51h3.08Z"/>
+      <path class="cajero-cls-5" d="M162.22,211.08h-4.06c-.58.01-1.2.48-1.38,1.07l-2,6.12c-.19.59.12,1.04.7,1.04h4.07c.58-.01,1.2-.47,1.38-1.06l2-6.12c.19-.58-.12-1.05-.7-1.05M160.37,213.64l-1,3.07c-.09.29-.4.54-.68.54h-1.04s.03,0,.03,0c-.21,0-.38-.17-.38-.38,0-.04.02-.15.02-.15l1.01-3.08c.09-.27.39-.49.67-.5h1.01c.22,0,.4.17.4.39,0,.03-.02.1-.02.1"/>
+      <path class="cajero-cls-5" d="M143.83,211.14h-4.07c-.57.01-1.2.48-1.38,1.07l-2.01,6.12c-.19.59.13,1.04.7,1.04h4.07c.57-.01,1.19-.47,1.39-1.06l2-6.12c.19-.58-.12-1.05-.7-1.05M141.98,213.69l-1,3.07c-.09.29-.4.54-.68.54h-1.04s.03,0,.03,0c-.21,0-.38-.17-.38-.38,0-.04.02-.15.02-.15l1-3.08c.09-.27.39-.5.67-.5h1.01s0,0,0,0c.21,0,.39.17.39.39,0,.03-.02.1-.02.1"/>
+    </g>
+    <path class="cajero-cls-1" d="M51.22,613.82v12.61s-46.61,19.01-43.69,28.7h84.27v-41.31h-40.58Z"/>
+    <path class="cajero-cls-1" d="M192.38,613.82v12.61s46.61,19.01,43.69,28.7h-84.27v-41.31h40.58Z"/>
+    <g>
+      <path class="cajero-cls-16" d="M175.03,152.27c2.99.07,5.27,2.88,7.79,4.42,7.49,4.59,13.55,11.18,17.52,19.03,5.09,10.07,11.68,27.32,16.82,55.22l-42.13,13.9-19.91-63.33c-1.54-4.9-1.77-10.15-.42-15.1,1.88-6.88,6.98-14.46,20.33-14.14Z"/>
+      <g>
+        <path class="cajero-cls-15" d="M212.05,374.81c1.58,2.42,3.22,5.57,3.28,8.28l-2.96,5.04c-.9,1.54-.12,3.56,1.61,4,2.9.74,7.79.56,14.42-4.73,0,0,5.12-4.22,8.25-8.93,1.7-2.55,2.1-5.76,1.06-8.64l-7.63-21.15-24.81.96-7.32,16.12c-.63,1.38-.9,2.9-.79,4.41l.79,11.19c.08,1.16.71,2.21,1.7,2.82h0c.64.4,1.5.12,1.76-.59.61-1.66,1.98-4.72,4.82-8.86,1.41-2.05,4.47-2.02,5.83.07Z"/>
+        <path class="cajero-cls-9" d="M223.3,389.32s.72-5.84,0-7.55"/>
+        <path class="cajero-cls-9" d="M228.29,385.23s.72-5.84,0-7.55"/>
+        <path class="cajero-cls-9" d="M233.27,380.28s.72-5.84,0-7.55"/>
+        <polygon class="cajero-cls-15" points="230.08 348.68 221.33 269.03 213.32 231.77 176.24 244.83 185.73 280 205.26 349.64 230.08 348.68"/>
+        <path class="cajero-cls-9" d="M202.99,259.86s-7.97,4.97-9.89,9.71"/>
+      </g>
+    </g>
+    <g>
+      <path class="cajero-cls-16" d="M63.25,152.27c-2.99.07-5.27,2.88-7.79,4.42-7.49,4.59-13.55,11.18-17.52,19.03-5.09,10.07-11.68,27.32-16.82,55.22l42.13,13.9,19.91-63.33c1.54-4.9,1.77-10.15.42-15.1-1.88-6.88-6.98-14.46-20.33-14.14Z"/>
+      <g>
+        <path class="cajero-cls-15" d="M26.23,374.81c-1.58,2.42-3.22,5.57-3.28,8.28l2.96,5.04c.9,1.54.12,3.56-1.61,4-2.9.74-7.79.56-14.42-4.73,0,0-5.12-4.22-8.25-8.93-1.7-2.55-2.1-5.76-1.06-8.64l7.63-21.15,24.81.96,7.32,16.12c.63,1.38.9,2.9.79,4.41l-.79,11.19c-.08,1.16-.71,2.21-1.7,2.82h0c-.64.4-1.5.12-1.76-.59-.61-1.66-1.98-4.72-4.82-8.86-1.41-2.05-4.47-2.02-5.83.07Z"/>
+        <path class="cajero-cls-9" d="M14.98,389.32s-.72-5.84,0-7.55"/>
+        <path class="cajero-cls-9" d="M9.99,385.23s-.72-5.84,0-7.55"/>
+        <path class="cajero-cls-9" d="M5.01,380.28s-.72-5.84,0-7.55"/>
+        <polygon class="cajero-cls-15" points="8.2 348.68 16.95 269.03 24.96 231.77 62.05 244.83 52.55 280 33.02 349.64 8.2 348.68"/>
+        <path class="cajero-cls-9" d="M35.29,259.86s7.97,4.97,9.89,9.71"/>
+      </g>
+    </g>
+  </g>
+</svg><svg x="150" y="40" width="217.8" height="630" viewBox="0 -34 238.28 689.13"><defs>
     <style>
       .cajera-cls-1 {
         fill: #0d0f0e;
@@ -149,14 +293,14 @@
         <path d="M181,92 C188,42 174,-16 122,-16 C66,-20 38,38 46,88 C50,104 58,124 68,132 C62,102 58,88 66,62 C82,46 100,40 128,30 C134,40 154,44 164,60 C170,66 176,78 181,92 Z" fill="#3a2418"/>
         <path d="M128,-10 C112,22 80,38 62,74" stroke="#4b2f1f" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5"/>
       </g><g class="ap-mejillas" fill="#f08a7e" opacity=".75"><ellipse cx="81" cy="95" rx="8" ry="5"/><ellipse cx="134" cy="95" rx="7" ry="5"/></g></g></svg><g class="mu-caja">
-      <rect x="90" y="420" width="640" height="300" rx="10" fill="#3d4a5c"/>
-      <rect x="90" y="420" width="640" height="26" rx="8" fill="#2b2f3a"/>
-      <rect x="106" y="426" width="352" height="12" rx="6" fill="#1a1d24"/>
-      <rect x="90" y="480" width="640" height="12" fill="#e4251e"/>
-      <rect x="128.4" y="308" width="16" height="112" fill="#2b2f3a"/>
-      <rect x="102.8" y="244" width="120" height="76" rx="8" fill="#2b2f3a"/><rect x="110.8" y="252" width="104" height="54" rx="4" fill="#9fd3f0"/>
-      <rect x="120.8" y="264" width="60" height="8" rx="4" fill="#ffffff"/><rect x="120.8" y="280" width="40" height="8" rx="4" fill="#ffffff" opacity=".7"/>
-      <rect x="486.8" y="376" width="40" height="44" rx="4" fill="#f2b233"/><rect x="486.8" y="376" width="40" height="12" fill="#e4251e"/>
-      <rect x="550.8" y="354" width="26" height="66" rx="8" fill="#4e8f3a"/><rect x="557.8" y="342" width="12" height="14" rx="3" fill="#2f5d22"/>
-      <rect x="602" y="386" width="56" height="34" rx="6" fill="#e9eef4"/><rect x="602" y="386" width="56" height="10" rx="4" fill="#006ea0"/>
+      <rect x="60" y="420" width="680" height="300" rx="10" fill="#3d4a5c"/>
+      <rect x="60" y="420" width="680" height="26" rx="8" fill="#2b2f3a"/>
+      <rect x="76" y="426" width="374.00000000000006" height="12" rx="6" fill="#1a1d24"/>
+      <rect x="60" y="480" width="680" height="12" fill="#e4251e"/>
+      <rect x="100.8" y="308" width="16" height="112" fill="#2b2f3a"/>
+      <rect x="73.6" y="244" width="120" height="76" rx="8" fill="#2b2f3a"/><rect x="81.6" y="252" width="104" height="54" rx="4" fill="#9fd3f0"/>
+      <rect x="91.6" y="264" width="60" height="8" rx="4" fill="#ffffff"/><rect x="91.6" y="280" width="40" height="8" rx="4" fill="#ffffff" opacity=".7"/>
+      <rect x="481.6" y="376" width="40" height="44" rx="4" fill="#f2b233"/><rect x="481.6" y="376" width="40" height="12" fill="#e4251e"/>
+      <rect x="549.5999999999999" y="354" width="26" height="66" rx="8" fill="#4e8f3a"/><rect x="556.5999999999999" y="342" width="12" height="14" rx="3" fill="#2f5d22"/>
+      <rect x="604" y="386" width="56" height="34" rx="6" fill="#e9eef4"/><rect x="604" y="386" width="56" height="10" rx="4" fill="#006ea0"/>
     </g></svg>

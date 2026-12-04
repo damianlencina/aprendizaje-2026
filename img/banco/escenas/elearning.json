@@ -1,6 +1,7 @@
-{ "ancho": 800, "alto": 720, "titulo": "Una colaboradora de COTO rindiendo un curso en la computadora",
+{ "ancho": 800, "alto": 720, "titulo": "Una colaboradora y un colaborador de COTO rindiendo un curso en la computadora",
   "capas": [
-    { "svg": "../ingresante-f.svg", "x": 150, "y": 30, "alto": 640 },
-    { "mueble": "escritorio", "x": 50, "y": 390, "ancho": 700, "panel": true },
-    { "mueble": "compu", "x": 360, "y": 390, "ancho": 320 }
+    { "svg": "../ingresante-m.svg", "x": 290, "y": 20, "alto": 650 },
+    { "svg": "../ingresante-f.svg", "x": 60, "y": 40, "alto": 630 },
+    { "mueble": "escritorio", "x": 30, "y": 390, "ancho": 740, "panel": true },
+    { "mueble": "compu", "x": 440, "y": 390, "ancho": 300 }
   ] }

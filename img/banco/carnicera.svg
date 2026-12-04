@@ -63,7 +63,7 @@
       }
 
       .carnicera-cls-14 {
-        fill: #1d1d1f;
+        fill: #5a3220;
       }
 
       .carnicera-cls-15 {
@@ -84,7 +84,10 @@
     <clipPath id="carnicera-clippath-1">
       <rect class="carnicera-cls-7" x="124.08" y="208.35" width="42.11" height="13.98"/>
     </clipPath>
-  </defs><title>Carnicera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><g class="ap-rodete"><ellipse cx="122" cy="2" rx="30" ry="22" fill="#1d1d1f"/><path d="M100,10 q22,-14 44,0" stroke="#2e2e32" stroke-width="2" fill="none" opacity=".5"/></g>
+  </defs><title>Carnicera de COTO</title><g transform="translate(16.6796 0) scale(0.86 1)"><g class="ap-pelo-atras">
+        <path d="M64,44 C34,88 30,142 42,188 C54,218 30,248 46,286 C62,256 80,218 86,174 L100,132 Z" fill="#5a3220"/>
+        <path d="M168,48 C188,78 186,152 170,178 L126,138 Z" fill="#4a291a"/>
+      </g>
   
   <g id="carnicera-Capa_11" data-name="Capa 11">
     <path class="carnicera-cls-14" d="M71.02,77.6l-7.95-26.46s-12.97-8.39-11.18-16.37c0,0,6.92,2.44,12.13,1.63,0,0-6.11-4.4-3.18-9.36l6.68.81S88.88,1.14,117.37,0c0,0,21.81.43,24.52,16.83,0,0,18.57-7.93,24.54,16.5l4.78,18.46s-.38,4.61-5.92,1.79c0,0,4.4,6.57-2.82,5.05l-6.51,27.2-28.83,4.4h-54.88l-2.2-9.41.98-3.22Z"/>
