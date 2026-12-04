@@ -6,7 +6,7 @@ window.PUNTOS = {
   duracion: 15,   // minutos: el reloj de ensayo de las notas
   musica: 'audio/musica.mp3',   // la del Informe e-learning 2026: suena con el botón de música del menú (o la tecla S)
   foto: 'img/equipo.jpg',
-  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO, con la remera de COTO y el pulgar arriba' },
+  ilustraciones: { colaborador: 'img/banco/colaboradores-saludan.webp', alt: 'Una colaboradora y un colaborador de COTO, con la remera de COTO' },
   sala: {
     id: 'aprendizaje-2026',
     // el proyecto de Firebase «Aprendizaje 2026» (02/12). Estos datos no son secretos: la seguridad la ponen las

@@ -1,0 +1,5 @@
+{ "ancho": 828, "alto": 1040, "titulo": "Una colaboradora y un colaborador de COTO",
+  "capas": [
+    { "svg": "../ingresante-f.svg", "x": 40, "y": 40, "alto": 990 },
+    { "svg": "../ingresante-m.svg", "x": 420, "y": 20, "alto": 1010 }
+  ] }
